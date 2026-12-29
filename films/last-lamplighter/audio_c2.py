@@ -25,6 +25,13 @@ cut=int(OFF*SR);music[cut:]=0;music[cut-200:cut]*=np.linspace(1,0,200);add(music
 T=np.arange(int(.55*SR))/SR;ph=2*np.pi*np.cumsum(420*np.exp(-T*5)+38)/SR;add((np.sin(ph)+.4*np.sin(2*ph))*np.exp(-T*3.2),OFF,.42)
 for i in range(26):                                                                       # everyone's footsteps
     a_=.04+i*.115+rs.rand()*.05;add(nz(.05,300,2600)*env(.05,.05),a_,.10+.07*rs.rand(),rs.rand()*1.6-.8)
+def bark(at,f,g):                                                                         # the dog
+    n_=int(.13*SR);T=np.arange(n_)/SR;p=2*np.pi*np.cumsum(f*(1+.7*np.exp(-((T-.035)/.03)**2)))/SR;x=filt(sum(np.sin(p*k)/k**.6 for k in range(1,12))+.5*rs.randn(n_),350,2600)*env(.13,.2);add(x/np.abs(x).max(),at,g,.45)
+bark(.42,330,.2);bark(.62,350,.16)
+for a_,f_ in((.1,3300),(.2,3800),(1.25,3500),(1.34,4000),(1.43,3600)):                   # birds
+    T=np.arange(int(.07*SR))/SR;add(np.sin(2*np.pi*(f_*T-9000*T*T))*env(.07,.3),a_,.05,-.5)
+for i in range(16):                                                                       # people talking, far off
+    n_=int(.16*SR);T=np.arange(n_)/SR;q_=130+rs.rand()*130;x=filt(sum(np.sin(2*np.pi*q_*k*T*(1+.1*T))/k for k in range(1,12)),250,1300)*env(.16,.4);add(x/np.abs(x).max(),.05+i*.16+rs.rand()*.06,.035,rs.rand()*1.6-.8)
 add(nz(1.9,250,2600)*env(1.9,.6),1.0,.16,-.2,.2)                                         # camera rises to the lamp
 for i,f in enumerate((1046.5,1318.5,1568,2093)):add(tone(f,.8,5),2.0+i*.05,.07,-.4+i*.27) # sun sparkle
 def yay(f):n=int(.55*SR);T=np.arange(n)/SR;p=2*np.pi*np.cumsum(f*(1+.25*np.minimum(T*5,1)))/SR;return filt(sum(np.sin(p*k)/k for k in range(1,14)),500,2300)*env(.55,.3)
