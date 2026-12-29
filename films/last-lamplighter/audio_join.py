@@ -1,20 +1,22 @@
-# Joined sound: opening (0-6 s) + scene 1 from 2.3 s, over the user's background music.
-# python3 audio_join.py <music file>   -> out/mix_join.wav (9.7 s)
+# Joined sound: opening (0-6 s) + scene 1 from 2.3 s, + scene 2, over the user's background music.
+# python3 audio_join.py <music file>   -> out/mix_join.wav (15.7 s)
 import re,subprocess,sys,wave
 import numpy as np
-SR=48000;CUT=2.3;DUR=9.7
+SR=48000;CUT=2.3;S2=9.7;DUR=S2+6
 def fx(f,drop,out):
     s=[l for l in open(f).read().split('\n') if not any(d in l for d in drop)]
     s='\n'.join(s).replace("[0,.01,5.75,6],[0,1,1,0]","[0,.01,6],[0,1,1]").replace(re.search(r"out/mix_\w+\.wav",'\n'.join(s))[0],out)
     exec(compile(s,f,'exec'),{});return rd(out)
+rms=lambda x:np.sqrt((x**2).mean())
 def rd(f):w=wave.open(f);return np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2)/32768
 a=fx('audio_c2.py',['music','mel(','sun sparkle','(36.7,55,73.4,87.3)','k=int((i*B','for i in range(10):'],'out/fx_a.wav')
 b=fx('audio_c1.py',['add(drone','add(pad(','# music-box rise'],'out/fx_b.wav')
-N=int(DUR*SR);m=np.zeros((N,2));n=int(6*SR);m[:n]+=a[:n];c=b[int(CUT*SR):];c=c[:N-n];m[n:n+len(c)]+=c
+d=fx('audio_s2.py',[],'out/fx_d.wav')
+N=int(DUR*SR);m=np.zeros((N,2));n=int(6*SR);m[:n]+=a[:n];c=b[int(CUT*SR):];c=c[:int((S2-6)*SR)];m[n:n+len(c)]+=c
+e=int(S2*SR);m[e:e+len(d)]+=d[:N-e]*rms(b)/rms(d)
 k=int(.02*SR);m[n-k:n]*=np.linspace(1,.5,k)[:,None];m[n:n+k]*=np.linspace(.5,1,k)[:,None]
 subprocess.run(['ffmpeg','-v','error','-y','-ss','0.956','-i',sys.argv[1],'-t',str(DUR),'-vn','-ac','2','-ar',str(SR),'out/music_cut.wav'],check=True)
 u=rd('out/music_cut.wav')[:N];u=np.pad(u,((0,N-len(u)),(0,0)))
-rms=lambda x:np.sqrt((x**2).mean())
 u=u*(.125/rms(u));m=m*(.085/rms(m))
 x=u+m;x*=np.interp(np.arange(N)/SR,[0,.01,DUR-.35,DUR],[0,1,1,0])[:,None]
 x=np.tanh(x*1.25);x*=.63/max(np.abs(x).max(),.01)

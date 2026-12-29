@@ -44,3 +44,7 @@ v1: `sh build.sh`. v2: `VAR=blocky node render.mjs frames 0 180 out/fb1` and `au
 `PAGE=clean2` frames 0-180, then `PAGE=clean3` frames 69-180 (scene 1 from 2.3 s, with the new cast). Sound: `python3 audio_join.py <music file>`; the music is the user's own file and is not in this repository.
 
 Check before sending: `PAGE=clean2 node render1.mjs audit` shows every character from the front, side and back.
+
+## Scene 2 (6 s)
+
+`PAGE=scene2` frames 0-180 (`src/scene2.js`), sound `audio_s2.py`. It follows part 1; `audio_join.py` now mixes both (15.7 s).
