@@ -19,7 +19,7 @@ export function oldLamp(sun){
  lathe([[7.6,11.0],[9.2,10.6],[9.7,11.0],[9.3,11.5],[8.4,11.9],[8.2,12.6],[7.0,13.3],[6.8,13.9],[5.2,14.9],[3.9,16.3],[3.3,17.6],[3.5,18.0],[3.9,18.2],[3.9,18.7],[3.2,18.9],[0,18.9]],br);
  ring(9.55,.3,11.0,lt);ring(8.3,.22,12.5,lt);ring(6.9,.2,13.7,lt);ring(3.95,.2,18.45,lt);
  around(24,g=>{const q=A(new THREE.SphereGeometry(.62,16,12),dk,0,10.55,9.2,g);q.scale.set(1,1.15,.45);A(new THREE.SphereGeometry(.2,10,8),lt,0,9.75,9.25,g)});
- around(12,g=>{const c=A(new THREE.ConeGeometry(.42,1.9,8),lt,0,12.7,9.05,g);c.rotation.x=.28;A(new THREE.SphereGeometry(.3,12,10),br,0,13.75,9.35,g);for(const s of[-1,1]){const t=A(new THREE.TorusGeometry(.42,.13,8,20,PI*1.3),br,s*.55,12.35,9.05,g);t.rotation.z=s>0?-.6:PI-.6-PI*.0}});
+ around(12,g=>{const c=A(new THREE.ConeGeometry(.42,1.9,8),lt,0,12.7,9.05,g);c.rotation.x=.28;A(new THREE.SphereGeometry(.3,12,10),br,0,13.75,9.35,g);for(const s of[-1,1]){const t=A(new THREE.TorusGeometry(.42,.13,8,20,PI*1.3),br,s*.55,12.35,9.05,g);t.rotation.z=s>0?-.6:PI-.6;for(const e of[0,PI*1.3])A(new THREE.SphereGeometry(.17,12,10),br,.42*Math.cos(e),.42*Math.sin(e),0,t)}});
  around(8,g=>{A(new THREE.CylinderGeometry(.24,.24,2.3,10),dk,0,20,2.7,g)});A(new THREE.CylinderGeometry(1.7,1.7,2.3,24),M('#ffd76a',{fog:false,emissive:'#ffb52e',emissiveIntensity:.7}),0,20,0);
  lathe([[0,21.0],[3.5,21.0],[3.7,21.4],[3.2,21.8],[3.5,22.8],[3.0,24.0],[1.7,25.1],[.9,26.0],[.7,26.8],[0,26.8]],br);ring(3.6,.2,21.3,lt);
  // scrolls joining crown and ribs
