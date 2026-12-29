@@ -2,7 +2,7 @@
 # python3 audio_voice.py <music file> <voice recording> <dance song recording>   -> out/mix_voice.wav
 import re,subprocess,sys,wave
 import numpy as np
-from timing import VO,MAP,DUR as D2,film
+from timing import TOOK,VO,MAP,DUR as D2,film
 SR=48000;CUT=2.3;IN=3.05;INS=4.2;FZS=2.6;S2=16.5;S3=22.5;S4=28.5;S5=34.5;S6=43.5;S7=52.0;S8=64.6;DUR=S8+8
 def fx(f,drop,out):
     s=[l for l in open(f).read().split('\n') if not any(d in l for d in drop)]
@@ -38,6 +38,11 @@ u=np.concatenate([u[:J],np.zeros((max(0,N-J),2))])[:N];h_=np.linspace(0,1,X)[:,N
 for q in range(J,N,LP):r=min(N,q+LP);u[q:r]=u[q-LP:r-LP]
 # the voice, phrase by phrase where the film needs it
 raw=load(sys.argv[2],'out/voice.wav',ch='1',af='highpass=f=75,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=1.5,deesser=i=0.25')
+def piece(a,b,g):
+    x=raw[int(a*SR):int(b*SR)].copy()*g;c=int(.004*SR);d=int(.03*SR) if (a,b,g)==TOOK[-1] else c;x[:c]*=np.linspace(0,1,c);x[-d:]*=np.linspace(1,0,d);return x
+hw=piece(*TOOK[0]);c=int(.004*SR)
+for t in TOOK[1:]:x=piece(*t);hw=np.concatenate([hw[:-c],hw[-c:]+x[:c],x[c:]])
+raw=np.concatenate([raw,np.zeros(max(0,int(61.5*SR)-len(raw)))]);raw[int(60*SR):int(60*SR)+len(hw)]=hw
 vo=np.zeros(N);k=int(.012*SR)
 for a,b,o in VO:
     x=raw[int(a*SR):int(b*SR)].copy();x[:k]*=np.linspace(0,1,k);x[-3*k:]*=np.linspace(1,0,3*k);n_=int(o*SR);x=x[:N-n_];vo[n_:n_+len(x)]+=x
