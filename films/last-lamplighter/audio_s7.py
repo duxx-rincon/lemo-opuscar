@@ -29,7 +29,7 @@ T=np.arange(int(2.9*SR))/SR                                                     
 for f_ in(65.4,130.8,196,261.6,329.6,392,523.3,659.3,784):
     for dt in(-1.2,.9):add((np.sin(2*np.pi*(f_+dt)*T+.33*np.sin(2*np.pi*5*T))+.3*np.sin(4*np.pi*(f_+dt)*T))*np.interp(T,[0,1.3,2.0,2.9],[0,1,.9,.7])**1.5,4.1,.075,dt*.4)
 for k,f_ in enumerate((1046.5,1318.5,1568,2093)):bell(f_,5.42+k*.07,.3,(-1)**k*.4)
-thud(6.01,1.3);add(tone(620,.25,18),6.01,.4)   # the hammer lands on its head
+thud(6.01,1.3);[(thud(6+(k+.44)*60/95,.55),add(tone(620,.12,30),6+(k+.44)*60/95,.14)) for k in range(10)];add(tone(620,.25,18),6.01,.4)   # the hammer lands on its head
 # short room
 ir=rs.randn(int(1.1*SR),2)*np.exp(-np.arange(int(1.1*SR))/SR*5.)[:,None];n=2**20
 for c in(0,1):w=np.fft.irfft(np.fft.rfft(mix[:,c],n)*np.fft.rfft(ir[:,c],n),n)[:N];mix[:,c]+=filt(w,200,6000)*.012
