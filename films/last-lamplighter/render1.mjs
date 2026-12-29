@@ -7,6 +7,7 @@ p.on('console',m=>{if(m.type()!=='log'&&!/GPU stall/.test(m.text()))console.log(
 await p.goto(`http://localhost:${srv.address().port}/${process.env.PAGE||"clean1"}.html?sc=${process.env.SC||1.5}`);await p.waitForFunction('window.ready',null,{timeout:180000});
 const grab=async(js,f)=>{const t0=Date.now();const d=await p.evaluate(`(()=>{${js};return document.querySelector('canvas').toDataURL('image/jpeg',.97)})()`);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'));return Date.now()-t0};
 if(mode==='at')for(const t of a.split(','))console.log(t,await grab(`renderAt(${t})`,`out/test/t${t}.jpg`),'ms');
+if(mode==="audit")for(let i=0;i<3;i++)await grab(`audit(${i})`,`out/audit/${i}.jpg`);
 if(mode==='sheet')for(let i=0;i<+(process.env.N||7);i++)await grab(`sheet(${i})`,`out/sheet/${i}.jpg`);
 if(mode==='frames')for(let f=+a;f<+b;f++){const n=await grab(`renderAt(${f}/30+1e-4)`,`${out}/${String(f).padStart(4,'0')}.jpg`);if(f%10==0)console.log(f,n)}
 await br.close();srv.close();

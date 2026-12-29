@@ -38,3 +38,9 @@ node render-clean.mjs still 3                   # stills 0-3
 ```
 
 v1: `sh build.sh`. v2: `VAR=blocky node render.mjs frames 0 180 out/fb1` and `audio_b1.py`.
+
+## Joined part 1 (9.7 s)
+
+`PAGE=clean2` frames 0-180, then `PAGE=clean3` frames 69-180 (scene 1 from 2.3 s, with the new cast). Sound: `python3 audio_join.py <music file>`; the music is the user's own file and is not in this repository.
+
+Check before sending: `PAGE=clean2 node render1.mjs audit` shows every character from the front, side and back.
