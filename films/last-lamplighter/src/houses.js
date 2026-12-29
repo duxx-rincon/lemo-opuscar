@@ -5,8 +5,9 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {M,add,tex} from './clean.js';
 const shade=(c,k)=>'#'+new THREE.Color(c).multiplyScalar(k).getHexString();
 /* wall patterns, one tile = 4 x 4 units */
-const wallTex=(kind,c)=>{const t=tex(512,512,g=>{g.fillStyle=c;g.fillRect(0,0,512,512);const lo=shade(c,.8),hi=shade(c,1.12);
+export const wallTex=(kind,c)=>{const t=tex(512,512,g=>{g.fillStyle=c;g.fillRect(0,0,512,512);const lo=shade(c,.8),hi=shade(c,1.12);
  if(kind==='brick'){for(let y=0;y<16;y++)for(let x=-1;x<8;x++){const X=x*64+(y%2)*32,k=(x*7+y*13)%5;if(k<2){g.fillStyle=k?hi:shade(c,.9);g.fillRect(X,y*32,64,32)}g.strokeStyle=lo;g.lineWidth=4;g.strokeRect(X,y*32,64,32)}}
+ if(kind==='stone'){for(let y=0;y<8;y++)for(let x=-1;x<4;x++){const X=x*128+(y%2)*64,k=(x*5+y*3+9)%6;g.fillStyle=[c,hi,shade(c,.92),c,shade(c,1.06),shade(c,.88)][k];g.fillRect(X,y*64,128,64);g.strokeStyle=lo;g.lineWidth=5;g.strokeRect(X,y*64,128,64);g.strokeStyle=hi;g.lineWidth=3;g.beginPath();g.moveTo(X+6,y*64+58);g.lineTo(X+6,y*64+6);g.lineTo(X+122,y*64+6);g.stroke()}}
  if(kind==='plank'){g.fillStyle=lo;for(let y=0;y<11;y++)g.fillRect(0,y*46.5,512,6);g.fillStyle=hi;for(let y=0;y<11;y++)g.fillRect(0,y*46.5+6,512,4)}
  if(kind==='plaster'){g.strokeStyle=lo;g.lineWidth=3.5;for(const[x,y]of[[60,70],[330,150],[180,330],[420,410]])for(const[a,b]of[[0,0],[44,0],[22,24],[66,24]])g.strokeRect(x+a,y+b,44,24)}});t.wrapS=t.wrapT=THREE.RepeatWrapping;return t};
 export function buildTown(W,glass){
