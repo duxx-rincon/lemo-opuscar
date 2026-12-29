@@ -1,0 +1,38 @@
+# The Last Lamplighter
+
+Vertical 1080x1920, 30 fps shorts, made entirely in code (three.js in headless Chrome, sound in numpy).
+
+## The look to use: "clean plastic" (v3)
+
+Finished example: `saved/v3-clean-scene-1-APPROVED-LOOK.mp4`; stills: `saved/look-*.jpg`.
+
+- Chunky block people: torso 1 x 1.02 x 0.5, square arms and legs 0.5 wide, small rounded head, no fingers.
+- Tiny simple faces: small oval black eyes with a white glint, tiny mouth. Clothes are printed flat on the body.
+- Smooth plastic shading, crisp sun shadows, bright saturated colours. No dark outlines, no paint texture, no grain.
+- Hair is smooth sculpted clumps. Stiff toy walk, straight arms, big hops.
+- Captions: one to three words at a time, neon yellow (#e4ff1f), thick black edge, small pop.
+- Colours follow the story: bright, then cold blue when the sun flickers, then warm orange light.
+- Characters are original. No Roblox logo, avatars or maps.
+
+## Files
+
+| File | What |
+|---|---|
+| `src/clean.js` | People (`person`, `lamplighter`, `hammer`), town (`town`), captions, stills |
+| `src/clean1.js` | Scene 1: cast, acting, shots, captions, light |
+| `audio_c1.py` | Scene 1 sound |
+| `src/engine.js`, `hero.js`, `world.js`, `shots.js`, `main.js` | v1, painted look |
+| `src/blocky.js` | v2, painted blocky look |
+
+## Run
+
+```sh
+npm install && pip install numpy scipy && mkdir -p out
+SC=1 node render1.mjs at 0.5,3.0,5.5            # test frames in out/test
+SC=1.5 node render1.mjs frames 0 180 out/fc1    # full scene; split the range over 4 processes
+python3 audio_c1.py                             # out/mix_c1.wav
+ffmpeg -framerate 30 -i out/fc1/%04d.jpg -i out/mix_c1.wav -vf "scale=1080:1920:flags=area,format=yuv420p" -c:v libx264 -crf 17 -c:a aac -shortest out/scene-1.mp4
+node render-clean.mjs still 3                   # stills 0-3
+```
+
+v1: `sh build.sh`. v2: `VAR=blocky node render.mjs frames 0 180 out/fb1` and `audio_b1.py`.
