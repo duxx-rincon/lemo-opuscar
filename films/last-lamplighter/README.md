@@ -50,3 +50,4 @@ Check before sending: `PAGE=clean2 node render1.mjs audit` shows every character
 `PAGE=scene2` frames 0-180 (`src/scene2.js`), sound `audio_s2.py`. It follows part 1; `audio_join.py` now mixes both (15.7 s).
 - `src/scene3.js`, `scene3.html`, `audio_s3.py`: scene 3, the climb (a clock tower with 900 real steps). Render with `PAGE=scene3`.
 - `src/scene4.js`, `scene4.html`, `audio_s4.py`: scene 4, the wind and the breaking steps (steps 806-849 fall). Render with `PAGE=scene4`.
+- `src/scene5.js`, `scene5.html`, `audio_s5.py`: scene 5, the hit; light spreads over the sun from the hit point. Render with `PAGE=scene5`. Ends on a white-gold glow that scene 6 should open from.
