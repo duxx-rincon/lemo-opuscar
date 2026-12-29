@@ -1,5 +1,5 @@
 # The film fitted to the narrator's voice. Sounds first, on the picture edit: opening (0-6 s, with 4.2 s inside the lamp put in at 3.05 s and 2.6 s of freezing people at the end) + scene 1 from 2.3 s, + scenes 2 to 8, over the user's background music, which runs through the dance too.
-# python3 audio_voice.py <music file> <voice recording>   -> out/mix_voice.wav
+# python3 audio_voice.py <music file> <voice recording> <dance song recording>   -> out/mix_voice.wav
 import re,subprocess,sys,wave
 import numpy as np
 from timing import VO,MAP,DUR as D2,film
@@ -46,10 +46,14 @@ on=np.abs(vo)>.01;vo*=.16/rms(vo[on])
 sp=np.zeros(N)
 for a,b,o in VO:sp[max(0,int((o-.12)*SR)):int((o+b-a+.05)*SR)]=1
 w_=int(.3*SR);cs=np.cumsum(np.concatenate([np.zeros(w_//2+1),sp,np.zeros(w_-w_//2-1)]));sp=((cs[w_:]-cs[:-w_])/w_)[:N];sp=np.pad(sp,(0,N-len(sp)))
-dn=np.interp(T_,[52.7,53.6,61.0,61.6],[0,1,1,0])
-u=u/rms(u)*(.062-.018*sp+.063*dn)[:,None];fxs=fxs/rms(fxs)*(.06-.026*sp+.022*dn)[:,None]
+# the dance has its own song: silence, the sung line, then the beat drops (10.67 s in the recording) on his first step (54.85 s).
+# The song has 96.9 beats a minute and he dances at 95, so it plays 2 % slower, at the same pitch
+DROP,STEP,R=10.67,54.85,95/96.9;g=load(sys.argv[3],'out/song.wav',str(DROP-.62),af=f'atempo={R:.5f}');n_=int((STEP-.62/R)*SR);g=g[:int((61.56-STEP+.62/R)*SR)];song=np.zeros((N,2));song[n_:n_+len(g)]=g
+song*=np.interp(T_,[STEP-.62/R,STEP-.6/R,61.4,61.55],[0,1,1,0])[:,None];song*=.165/rms(g)
+up=np.interp(T_,[52.6,53.2,53.7,54.2],[0,1,1,0]);off=1-np.interp(T_,[53.6,54.2,61.45,61.75],[0,1,1,0]);dn=np.interp(T_,[54.1,54.3,61.3,61.6],[0,1,1,0])
+u=u/rms(u)*(.062-.018*sp+.03*up)[:,None]*off[:,None];fxs=fxs/rms(fxs)*(.06-.026*sp-.036*dn)[:,None]
 q=lambda t:np.interp(t,B,A);u*=np.interp(T_,[q(69.3),q(69.8),q(69.96),q(69.99)],[1,.6,.6,0])[:,None]   # the ending: his music stops the moment he sees it
-x=u+fxs+vo[:,None];x*=np.interp(T_,[0,.01,D2-.35,D2],[0,1,1,0])[:,None]
+x=u+fxs+song+vo[:,None];x*=np.interp(T_,[0,.01,D2-.35,D2],[0,1,1,0])[:,None]
 x=np.tanh(x*1.35)/1.35*1.35;x*=.84/np.abs(x).max()
 w=wave.open('out/mix_voice.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype('<i2').tobytes())
-db=lambda v:round(20*np.log10(v),1);S_=sp>.98;print('while speaking: voice',db(rms(vo[S_])),'music',db(rms(u[S_])),'sounds',db(rms(fxs[S_])),'| dance: music',db(rms(u[int(55*SR):int(61*SR)])),'sounds',db(rms(fxs[int(55*SR):int(61*SR)])))
+db=lambda v:round(20*np.log10(v),1);S_=sp>.98;print('while speaking: voice',db(rms(vo[S_])),'music',db(rms(u[S_])),'sounds',db(rms(fxs[S_])),'| dance: song',db(rms(song[int(55*SR):int(61*SR)])),'sounds',db(rms(fxs[int(55*SR):int(61*SR)])))
