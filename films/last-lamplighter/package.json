@@ -11,6 +11,7 @@
   "license": "ISC",
   "dependencies": {
     "@fontsource/lilita-one": "^6.0.0",
+    "@fontsource/poppins": "^6.0.0",
     "three": "^0.170.0"
   }
 }

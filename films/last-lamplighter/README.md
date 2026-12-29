@@ -21,6 +21,8 @@ Finished example: `saved/v3-clean-scene-1-APPROVED-LOOK.mp4`; stills: `saved/loo
 | `src/clean.js` | People (`person`, `lamplighter`, `hammer`), town (`town`), captions, stills |
 | `src/clean1.js` | Scene 1: cast, acting, shots, captions, light |
 | `audio_c1.py` | Scene 1 sound |
+| `src/cast.js` | The townspeople: host, kid, baker, granny, cool guy, farmer, headphones girl, mail carrier |
+| `src/clean2.js`, `audio_c2.py` | The opening, "In this world..."; render with `PAGE=clean2` |
 | `src/engine.js`, `hero.js`, `world.js`, `shots.js`, `main.js` | v1, painted look |
 | `src/blocky.js` | v2, painted blocky look |
 
