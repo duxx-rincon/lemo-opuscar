@@ -1,8 +1,8 @@
 # Joined sound: opening (0-6 s) + scene 1 from 2.3 s, + scenes 2 to 8, over the user's background music, which runs through the dance too.
-# python3 audio_join.py <music file>   -> out/mix_join.wav (67.2 s)
+# python3 audio_join.py <music file>   -> out/mix_join.wav (65.8 s)
 import re,subprocess,sys,wave
 import numpy as np
-SR=48000;CUT=2.3;S2=9.7;S3=15.7;S4=21.7;S5=27.7;S6=36.7;S7=45.2;S8=57.8;DUR=S8+9.4
+SR=48000;CUT=2.3;S2=9.7;S3=15.7;S4=21.7;S5=27.7;S6=36.7;S7=45.2;S8=57.8;DUR=S8+8
 def fx(f,drop,out):
     s=[l for l in open(f).read().split('\n') if not any(d in l for d in drop)]
     s='\n'.join(s).replace("[0,.01,5.75,6],[0,1,1,0]","[0,.01,6],[0,1,1]").replace("[0,.01,8.75,9],[0,1,1,0]","[0,.01,9],[0,1,1]").replace("[0,.01,12.3,12.6],[0,1,1,0]","[0,.01,13],[0,1,1]").replace("[0,.01,8.25,8.5],[0,1,1,0]","[0,.01,9],[0,1,1]").replace(re.search(r"out/mix_\w+\.wav",'\n'.join(s))[0],out)
@@ -33,8 +33,8 @@ LP=int(25.556875*SR);J=int(37.5*SR);X=int(.04*SR)   # the music repeats exactly 
 if N>J:u=np.concatenate([u[:J],np.zeros((N-J,2))]);h_=np.linspace(0,1,X)[:,None];keep=u[J-X:J].copy();u[J-X:J]=keep*(1-h_)+u[J-X-LP:J-LP]*h_
 for p_ in range(J,N,LP):q_=min(N,p_+LP);u[p_:q_]=u[p_-LP:q_-LP]
 u=u*(.125/rms(u));m=m*(.085/rms(m))
-# the moon: his music dips under the rumble and stops dead on the last crack
-T_=np.arange(N)/SR;u*=np.interp(T_,[S8+4.6,S8+5.2,S8+8.28,S8+8.31],[1,.55,.55,0])[:,None]
+# the ending: his music stops the moment he sees it
+T_=np.arange(N)/SR;u*=np.interp(T_,[S8+4.7,S8+5.2,S8+5.36,S8+5.39],[1,.6,.6,0])[:,None]
 x=u+m;x*=np.interp(np.arange(N)/SR,[0,.01,DUR-.35,DUR],[0,1,1,0])[:,None]
 x=np.tanh(x*1.25);x*=.63/max(np.abs(x).max(),.01)
 w=wave.open('out/mix_join.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype('<i2').tobytes())

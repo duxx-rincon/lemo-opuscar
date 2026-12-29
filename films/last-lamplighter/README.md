@@ -54,4 +54,4 @@ Check before sending: `PAGE=clean2 node render1.mjs audit` shows every character
 - `src/scene5b.js`, `scene5b.html`, `audio_s5b.py`: the scene 5 in use (9 s): two hits that fail, then he is confused. `scene5` is the first version; keep it, because its light-spreading ending is reused when the sun finally turns on.
 - `src/scene6.js`, `scene6.html`, `audio_s6.py`: the ten thousand lanterns (8.5 s). `audio_join.py` now repeats the music (its loop is 25.557 s) to cover the longer video.
 - `src/scene7.js`, `scene7.html`, `audio_s7.py`, `perreo.py`: a hard hit, the lanterns fly into the sun and it turns on, then he dances forward with his hammer (12.6 s). `perreo.py` is an original reggaeton beat that is no longer in the mix.
-- `src/scene8.js`, `scene8.html`, `audio_s8.py`: the ending. The city wakes up gold, the kid asks his name, and the moon cracks (9.4 s). The whole video is 67.2 s.
+- `src/scene8.js`, `scene8.html`, `audio_s8.py`: the ending. The city wakes up gold, the kid asks his name, then "he saw..." and we never see what (8 s). The whole video is 65.8 s.
