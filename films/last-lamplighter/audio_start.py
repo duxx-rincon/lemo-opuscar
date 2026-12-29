@@ -20,6 +20,16 @@ def lay(L,n):
 f=lay(VO,int(68.7*SR));old=rd('out/mix_voice.wav');g=.16/rms(f[np.abs(f)>.01]);f=f*g
 i,j=int(17.5*SR),int(20.2*SR);m=old[i:j].mean(1);G=(m@f[i:j])/(f[i:j]@f[i:j]);print('level of the film',round(G,3))   # so that the voice is as loud as in the rest
 vo=lay(VS,N)*g
+# the two lines made with a copy of the narrator's voice (voice_copy.py): (file, start, end, where), evened out to the tone and loudness of the recording
+NEW=[('out/copy0.wav',.9,2.16,1.16),('out/copy1.wav',.04,1.12,4.72),('out/copy1.wav',1.48,3.36,6.3)]
+def tone(x):
+    n=8192;W=np.hanning(n);P=np.mean([np.abs(np.fft.rfft(x[i:i+n]*W))**2 for i in range(0,len(x)-n,n//2) if rms(x[i:i+n])>.01],0);q=np.fft.rfftfreq(n,1/SR);b=[90,200,400,800,1600,3200,5000,7000,9000,11500]
+    d=np.array([10*np.log10(P[(q>=u)&(q<v)].mean()) for u,v in zip(b,b[1:])]);return np.sqrt(np.array(b[:-1])*np.array(b[1:])),d-d[1:4].mean()
+fq,own=tone(raw[:int(55*SR)]);act=lambda x:rms(x[np.abs(x)>.02*np.abs(x).max()/.5])
+lv=act(np.concatenate([raw[int(a*SR):int(b*SR)] for a,b,_ in VO if a<56]))
+for f_,a,b,o in NEW:
+    z=rd(f_)[:,0];d=np.clip(own-tone(z)[1],-4,4)*.7;X=np.fft.rfft(z);q=np.fft.rfftfreq(len(z),1/SR);z=np.fft.irfft(X*10**(np.interp(np.log(q+1),np.log(fq),d)/20),len(z));z*=.84*lv/act(z)
+    x=z[int(a*SR):int(b*SR)].copy()*g;x[:k]*=np.linspace(0,1,k);x[-3*k:]*=np.linspace(1,0,3*k);i=int(o*SR);vo[i:i+len(x)]+=x
 # sounds
 fx=np.zeros((N,2))
 def filt(x,lo,hi):X=np.fft.rfft(x);q=np.fft.rfftfreq(len(x),1/SR);return np.fft.irfft(X/(1+(q/hi)**6)*(1-1/(1+(q/max(lo,1))**4)),len(x))
@@ -52,12 +62,13 @@ swell(16.6,4.6,.5,250,1100,.6)                                                  
 for q in range(26):click(18.5+q*.082+.015*(q%3),.05,2300+300*(q%2))                                     # teeth
 # music from its start; one bar (3.195 s) more than before, so it goes on without a jump when the film comes in
 u=rd('out/music_cut.wav')[:N];sp=np.zeros(N)
-for a,b,o in VS:sp[max(0,int((o-.12)*SR)):int((o+b-a+.05)*SR)]=1
+for a,b,o in VS+[n[1:] for n in NEW]:sp[max(0,int((o-.12)*SR)):int((o+b-a+.05)*SR)]=1
 w=int(.3*SR);cs=np.cumsum(np.concatenate([np.zeros(w//2+1),sp,np.zeros(w-w//2)]));sp=((cs[w:]-cs[:-w])/w)[:N]
 um=rms(rd('out/music_cut.wav')[:int(37*SR)]);u=u/um*(.062-.018*sp)[:,None]*np.interp(t,[14.9,15.3,16.3,16.45,17.2,18],[1,.8,.8,.25,.4,1])[:,None]
-act=fx[np.abs(fx).max(1)>.002];fx*=(.06/rms(act))*(1.15-.5*sp)[:,None]
+on=fx[np.abs(fx).max(1)>.002];fx*=(.06/rms(on))*(1.15-.5*sp)[:,None]
 x=(np.tanh((u+fx+vo[:,None])*1.35)/1.35)*G;x*=np.interp(t,[0,.01],[0,1])[:,None]
 print('peak',round(np.abs(x).max(),2));x=np.clip(x,-.95,.95)
+np.save('out/vo_start.npy',vo)
 wr('out/mix_start.wav',x*np.interp(t,[D-.3,D],[1,0])[:,None])
 c0=int(17.5*SR);X=int(.03*SR);r=np.linspace(0,1,X)[:,None];y=np.concatenate([x[:N-X],x[N-X:]*(1-r)+old[c0-X:c0]*r,old[c0:]]);wr('out/mix_v13.wav',y)
 S=sp>.98;db=lambda v:round(20*np.log10(rms(v)),1);print('voice',db(vo[S]),'music',db(u[S]),'sounds',db(fx[S]),'| whole opening',db(x),'film after',db(old[c0:c0+10*SR]),'| length',len(y)/SR)
