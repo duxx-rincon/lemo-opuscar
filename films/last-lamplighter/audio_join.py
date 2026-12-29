@@ -1,11 +1,11 @@
-# Joined sound: opening (0-6 s) + scene 1 from 2.3 s, + scenes 2 to 6, over the user's background music.
-# python3 audio_join.py <music file>   -> out/mix_join.wav (45.2 s)
+# Joined sound: opening (0-6 s) + scene 1 from 2.3 s, + scenes 2 to 7, over the user's background music.
+# python3 audio_join.py <music file>   -> out/mix_join.wav (52.2 s)
 import re,subprocess,sys,wave
 import numpy as np
-SR=48000;CUT=2.3;S2=9.7;S3=15.7;S4=21.7;S5=27.7;S6=36.7;DUR=S6+8.5
+SR=48000;CUT=2.3;S2=9.7;S3=15.7;S4=21.7;S5=27.7;S6=36.7;S7=45.2;DUR=S7+7
 def fx(f,drop,out):
     s=[l for l in open(f).read().split('\n') if not any(d in l for d in drop)]
-    s='\n'.join(s).replace("[0,.01,5.75,6],[0,1,1,0]","[0,.01,6],[0,1,1]").replace("[0,.01,8.75,9],[0,1,1,0]","[0,.01,9],[0,1,1]").replace("[0,.01,8.25,8.5],[0,1,1,0]","[0,.01,9],[0,1,1]").replace(re.search(r"out/mix_\w+\.wav",'\n'.join(s))[0],out)
+    s='\n'.join(s).replace("[0,.01,5.75,6],[0,1,1,0]","[0,.01,6],[0,1,1]").replace("[0,.01,8.75,9],[0,1,1,0]","[0,.01,9],[0,1,1]").replace("[0,.01,6.75,7],[0,1,1,0]","[0,.01,7],[0,1,1]").replace("[0,.01,8.25,8.5],[0,1,1,0]","[0,.01,9],[0,1,1]").replace(re.search(r"out/mix_\w+\.wav",'\n'.join(s))[0],out)
     exec(compile(s,f,'exec'),{});return rd(out)
 rms=lambda x:np.sqrt((x**2).mean())
 def rd(f):w=wave.open(f);return np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2)/32768
@@ -16,12 +16,14 @@ f=fx('audio_s3.py',[],'out/fx_f.wav')
 h=fx('audio_s4.py',[],'out/fx_h.wav')
 g=fx('audio_s5b.py',[],'out/fx_g.wav')
 v=fx('audio_s6.py',[],'out/fx_v.wav')
+y=fx('audio_s7.py',[],'out/fx_y.wav')
 N=int(DUR*SR);m=np.zeros((N,2));n=int(6*SR);m[:n]+=a[:n];c=b[int(CUT*SR):];c=c[:int((S2-6)*SR)];m[n:n+len(c)]+=c
 e=int(S2*SR);m[e:e+len(d)]+=d[:N-e]*rms(b)/rms(d)
 e=int(S3*SR);m[e:e+len(f)]+=f[:N-e]*rms(b)/rms(f)
 e=int(S4*SR);m[e:e+len(h)]+=h[:N-e]*rms(b)/rms(h)
 e=int(S5*SR);m[e:e+len(g)]+=g[:N-e]*rms(b)/rms(g)
 e=int(S6*SR);m[e:e+len(v)]+=v[:N-e]*rms(b)/rms(v)
+e=int(S7*SR);m[e:e+len(y)]+=y[:N-e]*rms(b)/rms(y)
 k=int(.02*SR);m[n-k:n]*=np.linspace(1,.5,k)[:,None];m[n:n+k]*=np.linspace(.5,1,k)[:,None]
 subprocess.run(['ffmpeg','-v','error','-y','-ss','0.956','-i',sys.argv[1],'-t',str(DUR),'-vn','-ac','2','-ar',str(SR),'out/music_cut.wav'],check=True)
 u=rd('out/music_cut.wav')[:N]

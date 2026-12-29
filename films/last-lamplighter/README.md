@@ -53,3 +53,4 @@ Check before sending: `PAGE=clean2 node render1.mjs audit` shows every character
 - `src/scene5.js`, `scene5.html`, `audio_s5.py`: scene 5, the hit; light spreads over the sun from the hit point. Render with `PAGE=scene5`. Ends on a white-gold glow that scene 6 should open from.
 - `src/scene5b.js`, `scene5b.html`, `audio_s5b.py`: the scene 5 in use (9 s): two hits that fail, then he is confused. `scene5` is the first version; keep it, because its light-spreading ending is reused when the sun finally turns on.
 - `src/scene6.js`, `scene6.html`, `audio_s6.py`: the ten thousand lanterns (8.5 s). `audio_join.py` now repeats the music (its loop is 25.557 s) to cover the longer video.
+- `src/scene7.js`, `scene7.html`, `audio_s7.py`: one little tap, the lanterns fly into the sun and it turns on (7 s).
