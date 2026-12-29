@@ -4,7 +4,7 @@ import sys,wave
 import numpy as np,onnxruntime as ort
 from tokenizers import Tokenizer
 D,REF,OUT,LN,SEEDS=sys.argv[1:6]
-LINES=["In this town, there is no electricity.","They turn on their lights, and never ask where the power comes from."]
+LINES=["In this town, there is no electricity.","They turn on their lights, and never ask where the power comes from.","Only one man in the city knew the truth."]
 o=ort.SessionOptions();o.intra_op_num_threads=2;S={n:ort.InferenceSession(f'{D}/onnx/{n}.onnx',o,providers=['CPUExecutionProvider']) for n in('speech_encoder','embed_tokens','language_model','conditional_decoder')}
 def rd(f):w=wave.open(f);assert w.getframerate()==24000;return np.frombuffer(w.readframes(10**9),'<i2').astype('f4')[None]/32768
 enc=lambda x:S['speech_encoder'].run(None,{'audio_values':x})

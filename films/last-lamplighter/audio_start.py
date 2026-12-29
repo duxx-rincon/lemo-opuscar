@@ -21,7 +21,7 @@ f=lay(VO,int(68.7*SR));old=rd('out/mix_voice.wav');g=.16/rms(f[np.abs(f)>.01]);f
 i,j=int(17.5*SR),int(20.2*SR);m=old[i:j].mean(1);G=(m@f[i:j])/(f[i:j]@f[i:j]);print('level of the film',round(G,3))   # so that the voice is as loud as in the rest
 vo=lay(VS,N)*g
 # the two lines made with a copy of the narrator's voice (voice_copy.py): (file, start, end, where), evened out to the tone and loudness of the recording
-NEW=[('out/copy0.wav',.9,2.16,1.16),('out/copy1.wav',.04,1.12,4.72),('out/copy1.wav',1.48,3.36,6.3)]
+NEW=[('out/copy0.wav',.9,2.16,1.16),('out/copy1.wav',.04,1.12,4.72),('out/copy1.wav',1.48,3.36,6.3),('out/copy2.wav',.02,2.0,8.95)]
 def tone(x):
     n=8192;W=np.hanning(n);P=np.mean([np.abs(np.fft.rfft(x[i:i+n]*W))**2 for i in range(0,len(x)-n,n//2) if rms(x[i:i+n])>.01],0);q=np.fft.rfftfreq(n,1/SR);b=[90,200,400,800,1600,3200,5000,7000,9000,11500]
     d=np.array([10*np.log10(P[(q>=u)&(q<v)].mean()) for u,v in zip(b,b[1:])]);return np.sqrt(np.array(b[:-1])*np.array(b[1:])),d-d[1:4].mean()
