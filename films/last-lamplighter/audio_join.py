@@ -10,7 +10,7 @@ def fx(f,drop,out):
 rms=lambda x:np.sqrt((x**2).mean())
 def rd(f):w=wave.open(f);return np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2)/32768
 a=fx('audio_c2.py',['music','mel(','sun sparkle','(36.7,55,73.4,87.3)','k=int((i*B','for i in range(10):'],'out/fx_a.wav')
-b=fx('audio_c1.py',['add(drone','add(pad(','# music-box rise'],'out/fx_b.wav')
+b=fx('audio_c1.py',['add(drone','add(pad(','# music-box rise','# crowd hops','# faint: slide whistle','3.02,.9'],'out/fx_b.wav')
 d=fx('audio_s2.py',[],'out/fx_d.wav')
 f=fx('audio_s3.py',[],'out/fx_f.wav')
 h=fx('audio_s4.py',[],'out/fx_h.wav')

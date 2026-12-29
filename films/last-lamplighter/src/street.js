@@ -1,0 +1,12 @@
+// What makes the street lived in: balconies with flowers, benches, a bread stall. Used by the opening and by scene 1.
+import * as THREE from 'three';
+import {M,add,box} from './clean.js';
+export function street(W,glass){
+ const G=(x,y,z,ry=0)=>{const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;W.add(g);return g},ball=(g,r,c,x,y,z)=>add(g,new THREE.SphereGeometry(r,20,14),M(c),x,y,z),fc=['#ff6f8f','#ffd23a','#ffffff','#ff9d3c'];
+ // balconies: slab, rails, a door, flower boxes. d = side of the street, z = middle of the house
+ [[-1,-1,'#ffffff'],[1,-1,'#2f6fd0'],[-1,-8,'#e8443a'],[1,-8,'#ffffff'],[-1,-15,'#2fa36b'],[1,-15,'#ffd23a'],[-1,-22,'#ffffff'],[1,-22,'#e8443a'],[-1,-29,'#2f6fd0'],[1,-36,'#ffffff'],[-1,6,'#2f6fd0'],[1,6,'#e8443a'],[-1,13,'#ffd23a'],[1,13,'#ffffff'],[-1,20,'#e8443a'],[1,20,'#2fa36b']].forEach(([d,z,c],n)=>{const g=G(d*5.2,3.3,z,d>0?-1.5708:1.5708);box(g,4.7,.16,1.25,'#fff6e4',0,0,.6,.03);for(const x of[-1.9,1.9])box(g,.2,.35,.7,'#e2d3bc',x,-.24,.35,.03);box(g,1.15,1.95,.14,'#fff6e4',1.7,1.02,.02,.03);box(g,.9,1.7,.18,glass,1.7,.95,.02,.02);box(g,4.7,.1,.1,c,0,.98,1.16,.03);for(let i=0;i<=11;i++)box(g,.06,.92,.06,c,-2.3+i*.418,.5,1.16,.01);for(const x of[-2.3,2.3]){box(g,.1,.1,1.15,c,x,.98,.6,.03);for(const w of[.3,.72])box(g,.06,.92,.06,c,x,.5,w,.01)}const fx=n%2?1.35:-1.35;box(g,1.3,.3,.3,'#c8693f',fx,.82,1.36,.04);for(let i=0;i<5;i++){ball(g,.17,'#4fae4a',fx-.5+i*.25,1.02,1.36);ball(g,.085,fc[(i+n)%4],fx-.5+i*.25,1.12,1.47)}});
+ // benches
+ const bench=(x,z,ry)=>{const g=G(x,0,z,ry);for(let i=0;i<3;i++)box(g,2.7,.09,.24,'#c98a4a',0,.58,-.27+i*.27,.03);for(let i=0;i<2;i++)box(g,2.7,.24,.08,'#c98a4a',0,.92+i*.32,-.5,.03);for(const q of[-1.1,1.1]){box(g,.1,.55,.7,'#2f6b62',q,.28,0,.02);box(g,.1,.95,.1,'#2f6b62',q,.95,-.44,.02)}};bench(-3.55,-3.2,1.2);bench(3.6,-13.6,-1.25);
+ // bread stall
+ {const g=G(3.05,0,-4.5,-1.5708);box(g,2.2,1.05,.75,'#c98a4a',0,.53,0,.04);box(g,2.35,.1,.95,'#fff6e4',0,1.08,0,.03);for(const x of[-1.05,1.05])for(const z of[-.35,.4])box(g,.09,3.2,.09,'#fff6e4',x,1.6,z,.02);const a=new THREE.Group();a.position.set(0,3.25,.1);a.rotation.x=.3;g.add(a);for(let i=0;i<7;i++){box(a,.35,.08,1.7,i%2?'#ffffff':'#e8443a',-1.05+i*.35,0,0,.02);box(a,.35,.26,.06,i%2?'#ffffff':'#e8443a',-1.05+i*.35,-.12,.83,.02)}for(let i=0;i<6;i++){const b=ball(g,.17,i%2?'#d99a4e':'#c47f35',-.8+i*.32,1.24,.05+(i%2)*.16);b.scale.set(.85,.7,1.5)}}
+}

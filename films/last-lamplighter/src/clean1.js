@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import {V,C,rng,clamp,lerp,ss,ease} from './engine.js';
 import {CASTDEF} from './cast.js';
+import {street} from './street.js';
 import {W,H,M,add,rb,person,lamplighter,hammer,town,curls,bun,caption,over,cam,tex} from './clean.js';
 const rd=(()=>{const c=document.querySelector('canvas');return c.__r||window.__rd})();
 // clean3.html = joined version: new cast, same caption font and green town as the opening
@@ -9,6 +10,7 @@ const J=location.pathname.includes('clean3');const {s,sun,su,win}=town({green:J}
 const skyU={a:{value:C(0)},b:{value:C(0)}};s.background=null;const dome=new THREE.Mesh(new THREE.SphereGeometry(400,48,32),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;uniform vec3 a,b;void main(){gl_FragColor=vec4(mix(b,a,smoothstep(-.05,.5,p.y)),1.);\n#include <colorspace_fragment>\n}'}));dome.renderOrder=-5;s.add(dome);
 // clouds: clusters of smooth plastic balls
 const cloudM=M('#ffffff',{fog:false,roughness:.9});{const r=rng(3);for(let i=0;i<16;i++){const g=new THREE.Group();for(let j=0;j<6;j++){const q=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),cloudM);q.position.set((j-2.5)*2.6,r()*1.2,r()*1.5);q.scale.setScalar(2+1.7*Math.sin((j+.5)/6*3.14)+r()*.6);g.add(q)}const a=i/16*6.28+.2;g.position.set(Math.sin(a)*150,20+r()*62,Math.cos(a)*150-10);g.lookAt(0,g.position.y,0);g.scale.setScalar(1.4+r()*1.1);if(Math.abs(g.position.x)<34&&g.position.z<0)g.position.x+=60*(r()<.5?-1:1);s.add(g)}}
+if(J)street(s,win);
 /* the lamp he lights */
 const LP=V(1.85,0,4.5),lg=new THREE.Group();lg.position.copy(LP);s.add(lg);const tl=M('#1f7a78'),gold=M('#f2b53c');add(lg,new THREE.CylinderGeometry(.16,.3,.5,8),tl,0,.25,0);add(lg,new THREE.CylinderGeometry(.075,.1,3.1,16),tl,0,1.9,0);add(lg,new THREE.CylinderGeometry(.3,.16,.14,8),tl,0,3.48,0);const glM=new THREE.MeshBasicMaterial({color:'#7f8fb5',fog:false}),gl=add(lg,new THREE.CylinderGeometry(.34,.24,.6,8),glM,0,3.84,0);gl.castShadow=false;add(lg,new THREE.ConeGeometry(.5,.34,8),tl,0,4.3,0);add(lg,new THREE.SphereGeometry(.07,16,12),gold,0,4.5,0);
 const pl=new THREE.PointLight('#ffb03a',0,16,1.3);pl.position.set(LP.x-.35,3.7,LP.z-.75);s.add(pl);
