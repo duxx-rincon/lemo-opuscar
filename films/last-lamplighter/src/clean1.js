@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import {V,C,rng,clamp,lerp,ss,ease} from './engine.js';
 import {CASTDEF} from './cast.js';
 import {newTown} from './newtown.js';
+import {chill,snowOn,breath,snowGround,rest} from './cold.js';
 import {W,H,M,add,rb,person,lamplighter,hammer,town,curls,bun,caption,over,cam,tex} from './clean.js';
 const rd=(()=>{const c=document.querySelector('canvas');return c.__r||window.__rd})();
 // clean3.html = joined version: new cast, same caption font and green town as the opening
@@ -30,7 +31,8 @@ const cold=t=>{let k=.62*ss(1.62,1.72,t);for(const[a,d]of[[.72,.13],[1.36,.09],[
 const ember=t=>{for(const[a,d]of[[.72,.13],[1.36,.09],[1.62,.3],[2.5,.1],[2.74,.14],[3.62,.1]])if(t>a&&t<a+d)return .08;return t<1.62?1:.6+.08*Math.sin(t*20)};
 const HZ=t=>lerp(12.4,4.7,clamp((t-2.95)/1.55));
 const aim=(P,i,wp)=>{const a=P.arms[i],p=a.parent.worldToLocal(wp.clone()).sub(a.position).normalize();a.quaternion.setFromUnitVectors(V(0,-1,0),p)};
-function act(t){
+const BR=J&&breath(s,60);if(J){snowGround(s,(x,z,a)=>Math.hypot(x-1.85,z-4.5)>a+.4)(1);CAST.forEach((c,i)=>snowOn(c.p,i))}
+function act(t){if(J)BR.start();
  for(const c of CAST){const{p,ph,i}=c,go=ease.out(clamp((t-3.22-(12-c.z)*.045)/.26)),moved=Math.hypot(c.x2-c.x,c.z2-c.z)>.4,hop=moved?Math.sin(clamp((t-3.22-(12-c.z)*.045)/.26)*3.1416)*.5:0;
   const x=lerp(c.x,c.x2,go),z=lerp(c.z,c.z2,go),see=ss(3.1,3.3,t-(ph%.15)),h=V(0,0,HZ(t));let d=Math.atan2(h.x-x,h.z-z)-Math.PI;d=Math.atan2(Math.sin(d),Math.cos(d));
   const jolt=(a,g)=>t>a?Math.sin(clamp((t-a)/.22)*3.1416)*g:0,jump=jolt(1.64+(ph%.06),.28)+(i%3?0:jolt(2.75,.12)),lit=clamp((t-TAP-.08-(ph%.2))/.2),ch=lit*Math.abs(Math.sin((t-TAP)*9.5+ph))*.38,shv=t>1.95&&t<3.2?Math.sin(t*60+ph)*.018:0;
@@ -40,7 +42,7 @@ function act(t){
   p.head.rotation.set((-.32*(1-see))*(1-faint)+.22*faint,Math.sin(ph*3)*.15*(1-see),Math.sin(t*2.2+ph)*.03+(i===2?0:Math.sin((t-TAP)*9.5+ph)*.1*lit));
   p.legs.forEach((l,k)=>l.rotation.x=(k?1:-1)*(hop*1.1+jump*.9)+(i===2?0:(k?1:-1)*ch*.4));
   const point=i===1?ease.out(clamp((t-2.42)/.16))*(1-see):0;p.arms.forEach((a,k)=>{const sd=k?1:-1;const up=jump*4.2+hop*2.4;a.rotation.set(k===1?-1.95*point:0,0,sd*Math.min(2.8,.06+up+2.75*(i===2?(k?lit:0):lit)+(i===2?faint*1.2*(1-lit*(k?1:0)):0)+(lit?Math.sin(t*16+ph)*.15*lit:0)));});
-  const bl=(t*1.1+ph)%1.9<.08;p.setFace(i===2&&t>2.72?(t>TAP+.35?{eye:'happy',mouth:'smile'}:{eye:'x',mouth:'o'}):lit>.1?{eye:'happy',mouth:'smile'}:t<1.62?{eye:bl?'blink':undefined}:{eye:bl?'blink':'wide',mouth:'o'})}
+  const bl=(t*1.1+ph)%1.9<.08;p.setFace(i===2&&t>2.72?(t>TAP+.35?{eye:'happy',mouth:'smile'}:{eye:'x',mouth:'o'}):lit>.1?{eye:'happy',mouth:'smile'}:t<1.62?{eye:bl?'blink':undefined}:{eye:bl?'blink':'wide',mouth:'o'});if(J){const z=1-lit;p.b.rotation.y=0;chill(p,z,t+20,i,{face:i===5?{my:0}:i===2?{my:700}:{}});BR.puff(p,t+20,i,z)}}
  /* hero: stiff toy walk, then the tap */
  const z=HZ(t),wk=(1-ss(4.4,4.5,t)),ph=(t-2.95)*11.2,bob=Math.abs(Math.cos(ph))*.09*wk;L.root.visible=ham.visible=t>=3.2;L.root.position.set(0,bob,z);L.root.rotation.y=Math.PI;L.b.rotation.set(-.05*wk,Math.sin(ph)*.09*wk,Math.sin(ph)*.045*wk);L.legs.forEach((l,k)=>l.rotation.x=Math.sin(ph+(k?3.14159:0))*.72*wk);
  const up=ease.back(clamp((t-4.62)/.22)),tp=ease.in(clamp((t-4.92)/.1)),dn=ease.io(clamp((t-5.22)/.38)),nod=t>4.5?Math.sin(clamp((t-4.5)/.25)*3.14)*.03:0;L.b.position.y=-nod;const land=t>TAP?Math.exp(-(t-TAP)*10)*Math.sin((t-TAP)*40)*.05:0;
