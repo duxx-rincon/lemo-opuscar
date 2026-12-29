@@ -23,12 +23,13 @@ for i in range(10):
 cut=int(OFF*SR);music[cut:]=0;music[cut-200:cut]*=np.linspace(1,0,200);add(music,0,1)
 # tape-stop as the light dies
 T=np.arange(int(.55*SR))/SR;ph=2*np.pi*np.cumsum(420*np.exp(-T*5)+38)/SR;add((np.sin(ph)+.4*np.sin(2*ph))*np.exp(-T*3.2),OFF,.42)
-pop(.03,300,.3);thud(.14,.4);add(nz(.22,500,6000)*env(.22,.4),.02,.25,-.5,.5)       # host jumps in, arms out
-add(nz(.42,250,4000)*env(.42,.85),1.1,.5,.2);                                         # points up, camera whips
-add(nz(.3,300,3500)*env(.3,.1),1.5,.35)
-for i,f in enumerate((1046.5,1318.5,1568,2093)):add(tone(f,.8,5),1.62+i*.05,.07,-.4+i*.27) # sun sparkle
+add(nz(2.6,120,700)*np.interp(np.linspace(0,1,int(2.6*SR)),[0,.05,.9,1],[0,1,.8,0]),0,.16,-.3,.3)   # quiet, before the light
+T=np.arange(int(2.55*SR))/SR;add(np.sin(2*np.pi*100*T)*np.interp(T,[0,1,2.5,2.55],[0,.3,1,0])+.4*np.sin(2*np.pi*200*T)*np.interp(T,[0,1,2.5,2.55],[0,.3,1,0]),0,.07)   # lamp hum
+add(nz(1.5,250,2600)*env(1.5,.7),.25,.28,-.3,.3)                                       # camera rises
+thud(2.55,1.3);add(nz(.04,1500,9000)*env(.04,.05),2.53,.9);add(nz(.03,1500,9000)*env(.03,.05),2.58,.6);add(tone(180,.25,18),2.55,.4)   # CLUNK, on
+for i,f in enumerate((1046.5,1318.5,1568,2093)):add(tone(f,.8,5),2.6+i*.05,.09,-.4+i*.27) # sun sparkle
 def yay(f):n=int(.55*SR);T=np.arange(n)/SR;p=2*np.pi*np.cumsum(f*(1+.25*np.minimum(T*5,1)))/SR;return filt(sum(np.sin(p*k)/k for k in range(1,14)),500,2300)*env(.55,.3)
-for i in range(8):x=yay(170+rs.rand()*190);add(x/np.abs(x).max(),1.66+rs.rand()*.14,.05,rs.rand()*1.6-.8)
+for i in range(8):x=yay(170+rs.rand()*190);add(x/np.abs(x).max(),2.62+rs.rand()*.14,.05,rs.rand()*1.6-.8)
 for a in(3.05,3.72,4.4):add(nz(.3,400,4000)*env(.3,.5),a-.1,.3,-.4,.4)
 for i in range(5):pop(3.75+i*.045,330+i*90,.17,-.6+i*.3)                               # flowers pop up
 for i in range(5):x=yay(180+rs.rand()*190);add(x/np.abs(x).max(),4.36+rs.rand()*.05,.035,rs.rand()*1.6-.8)
