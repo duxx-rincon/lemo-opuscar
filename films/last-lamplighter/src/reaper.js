@@ -5,8 +5,8 @@ import {rng} from './engine.js';
 const PI=Math.PI,V=(x,y,z)=>new THREE.Vector3(x,y,z),lerp=(a,b,k)=>a+(b-a)*k;
 export function reaper(){
  const root=new THREE.Group(),r=rng(17),slabs=[],D=V(0,1,0);
- const bone=M('#efe4cb',{fog:false,roughness:.5}),boneD=M('#cbbd9e',{fog:false,roughness:.6}),blk=M('#1d2027',{fog:false,roughness:.5}),voidM=new THREE.MeshBasicMaterial({color:'#020304',fog:false}),gr=new THREE.MeshBasicMaterial({color:'#2fe07a',fog:false}),grS=M('#1fae5c',{fog:false,roughness:.5,emissive:'#12a34e',emissiveIntensity:.55,side:THREE.DoubleSide}),inner=M('#0d0f13',{fog:false,side:THREE.DoubleSide});
- const A=(g,m,x=0,y=0,z=0,p=root)=>{const q=add(p,g,m,x,y,z);q.receiveShadow=true;return q},shades=['#2b2f39','#23262f','#343945','#1b1e25','#2d313b','#262a33','#3b414d'];
+ const bone=M('#efe4cb',{fog:false,roughness:.5}),boneD=M('#cbbd9e',{fog:false,roughness:.6}),blk=M('#3a2413',{fog:false,roughness:.5}),voidM=new THREE.MeshBasicMaterial({color:'#050302',fog:false}),gr=new THREE.MeshBasicMaterial({color:'#ffc433',fog:false}),grS=M('#e89a1e',{fog:false,roughness:.5,emissive:'#d9820e',emissiveIntensity:.55,side:THREE.DoubleSide}),inner=M('#1c1109',{fog:false,side:THREE.DoubleSide});
+ const A=(g,m,x=0,y=0,z=0,p=root)=>{const q=add(p,g,m,x,y,z);q.receiveShadow=true;return q},shades=['#94631c','#7a4f16','#b07c26','#5e3b12','#9c6a1e','#835619','#c4923a'];
  // slab: centre, "along" axis, outward normal, width, length, thickness
  const slab=(c,al,n,w,l,t,col)=>{al=al.clone().normalize();const x=al.clone().cross(n).normalize(),z=x.clone().cross(al);slabs.push([new THREE.Matrix4().makeBasis(x,al,z).scale(V(w,l,t)).setPosition(c),col||shades[r()*7|0]])};
  const box=(w,h,d,m,x,y,z,p,rot,rr=.05)=>{const q=A(rb(w,h,d,Math.min(rr,w/3,h/3,d/3)),m,x,y,z,p);if(rot)q.rotation.set(...rot);return q};
@@ -28,7 +28,7 @@ export function reaper(){
  for(let i=0;i<7;i++)for(const s of[-1,1]){const y=8.42-i*.36,w=[.82,.95,1.04,1.08,1.06,.98,.84][i];const t=line([V(s*.1,y-.05,Z+.1),V(s*w*.4,y-.07,Z+.16),V(s*w*.78,y+.0,Z+.04),V(s*w*1.02,y+.14,Z-.22),V(s*w*1.1,y+.3,Z-.6)],.105,i%2?bone:bone,root,28);t.scale.y=1;const b=A(new THREE.SphereGeometry(.05,10,8),gr,s*w*.8,y-.17,Z-.12)}
  for(const s of[-1,1])for(let i=0;i<2;i++){line([V(s*.5,5.74-i*.3,Z+.04),V(s*.72,5.8-i*.3,Z-.02),V(s*.88,5.98-i*.3,Z-.3)],.085,bone,root,14)}
  /* belt */
- for(let i=0;i<40;i++){const a=i/40*2*PI;slab(V(Math.sin(a)*1.83,4.72,Math.cos(a)*1.83*.88),V(0,1,0),V(Math.sin(a),0,Math.cos(a)),.32,.5,.16,i%3?'#15171c':'#1d2027')}
+ for(let i=0;i<40;i++){const a=i/40*2*PI;slab(V(Math.sin(a)*1.83,4.72,Math.cos(a)*1.83*.88),V(0,1,0),V(Math.sin(a),0,Math.cos(a)),.32,.5,.16,i%3?'#2b1a0d':'#3a2413')}
  for(const a of[-1.15,-.72,.45,.8,1.2]){const q=A(new THREE.OctahedronGeometry(.13),bone,Math.sin(a)*1.95,4.72,Math.cos(a)*1.95*.88);q.scale.set(.8,1.1,.4)}
  for(const[x,y,w,h]of[[0,5.06,.86,.13],[0,4.36,.86,.13],[-.37,4.71,.13,.7],[.37,4.71,.13,.7]])box(w,h,.22,bone,x,y,2.0);box(.66,.62,.3,blk,0,4.71,1.86);{const q=A(new THREE.OctahedronGeometry(.2),gr,0,4.71,2.05);q.scale.z=.45}
  for(const x of[-1.25,-.98,.62,.88,1.12]){const q=A(new THREE.ConeGeometry(.12,.3,4),bone,x,4.3,Math.sqrt(Math.max(0,4-x*x))*.93);q.rotation.x=PI}
@@ -36,7 +36,7 @@ export function reaper(){
  const HR=y=>{const u=(y-8.5)/5.9;return 2.0*Math.pow(Math.max(0,1-Math.pow(Math.max(0,u),1.72)),.92)+.03},hz=y=>.95,W=y=>{const u=(y-8.35)/3.75;return u>=1?0:1.42*(1-Math.pow(u,1.75))},lean=y=>-.018*(y-8.5)**2*.6;
  {const pr=[],pr2=[];for(let i=0;i<=40;i++){const y=8.3+i/40*5.9;pr.push(new THREE.Vector2(HR(y)*.95,y))}A(new THREE.LatheGeometry(pr,64),voidM).scale.z=.93}
  for(let j=0;j<26;j++){const y=8.45+j*.222,Rr=HR(y),n=Math.max(5,Math.round(2*PI*Rr/.36));for(let i=0;i<n;i++){const a=(i+(j%2)*.5)/n*2*PI,x=Math.sin(a)*Rr,z=Math.cos(a)*Rr*hz(y);if(z>0&&W(y)>0&&Math.abs(x)<W(y)+.1)continue;const y2=Math.min(14.38,y+.2),nr=V(Math.sin(a),0,Math.cos(a)),al=V(Math.sin(a)*(HR(y2)-Rr),y2-y,Math.cos(a)*(HR(y2)-Rr)*hz(y)),c=V(x,y,z).addScaledVector(nr,.03+r()*.09);slab(c,al,nr,2*PI*Rr/n*1.12,.27,.2)}}
- {const q=A(new THREE.SphereGeometry(.44,24,16),M('#23262f',{fog:false}),0,14.0,0);q.scale.set(1,.85,.95)}
+ {const q=A(new THREE.SphereGeometry(.44,24,16),M('#7a4f16',{fog:false,roughness:.36}),0,14.0,0);q.scale.set(1,.85,.95)}
  for(const off of[0,1]){const P=[];for(let i=0;i<=40;i++){const k=i/40*2-1,s=Math.sign(k),y=8.5+(1-Math.abs(k))*3.56,x=s*W(y),Q=HR(y)+.12;P.push(V(x*(off?1.05:1),y+(off?.06:0),Math.sqrt(Math.max(0,Q*Q-x*x))*.95+(off?.0:.05)))}const c=new THREE.CatmullRomCurve3(P,false,'catmullrom',.1);A(new THREE.TubeGeometry(c,120,off?.1:.05,8),off?blk:gr)}
  box(.36,.3,.34,bone,0,9.12,1.72);box(.42,.34,.4,boneD,0,8.8,1.62);
  /* sleeves: strips fanned round a direction */
@@ -61,7 +61,8 @@ export function reaper(){
  /* the lantern that hangs from the other hand */
  const lan=new THREE.Group();lan.position.copy(hL).add(V(0,-.3,.05));lan.rotation.z=.1;root.add(lan);for(let i=0;i<3;i++){const q=A(new THREE.TorusGeometry(.19,.07,10,26),blk,0,-.3-i*.42,0,lan);q.scale.y=1.45;q.rotation.y=i%2?PI/2:0}ring(V(0,0,0),.24,.07,blk,[0,0,0]).removeFromParent();{const q=A(new THREE.TorusGeometry(.26,.075,10,28),blk,0,-1.62,0,lan)}
  A(new THREE.LatheGeometry([[0,.62],[.25,.6],[.34,.4],[.72,.18],[.86,.02],[.86,-.14],[0,-.14]].map(p=>new THREE.Vector2(...p)),6),blk,0,-2.45,0,lan);A(new THREE.LatheGeometry([[0,.12],[.84,.12],[.84,-.05],[.6,-.3],[.2,-.5],[0,-.55]].map(p=>new THREE.Vector2(...p)),6),blk,0,-4.5,0,lan);for(let i=0;i<6;i++){const a=i/6*2*PI,x=Math.sin(a)*.74,z=Math.cos(a)*.74;rod(V(x,-4.45,z),V(x,-2.55,z),.075,blk,lan,.075,8);if(i%2===0)box(.2,.3,.2,bone,x*1.08,-2.66,z*1.08,lan,[0,a,0],.04)}
- const glass=new THREE.MeshPhysicalMaterial({color:'#8dffc0',transparent:true,opacity:.2,roughness:.1,fog:false,depthWrite:false});const gl=A(new THREE.CylinderGeometry(.68,.68,1.85,6),glass,0,-3.5,0,lan);gl.castShadow=false;const cr=A(new THREE.OctahedronGeometry(.42),M('#2fe07a',{fog:false,roughness:.25,emissive:'#1fd06a',emissiveIntensity:.75}),0,-3.55,0,lan);cr.scale.set(.85,1.75,.85);const fl=new THREE.PointLight('#35f08a',0,11,1.3);fl.position.set(.5,-3.5,2.4);lan.add(fl);
+ const glass=new THREE.MeshPhysicalMaterial({color:'#ffe6a0',transparent:true,opacity:.2,roughness:.1,fog:false,depthWrite:false});const gl=A(new THREE.CylinderGeometry(.68,.68,1.85,6),glass,0,-3.5,0,lan);gl.castShadow=false;const cr=A(new THREE.OctahedronGeometry(.42),M('#ffc433',{fog:false,roughness:.25,emissive:'#ffae1e',emissiveIntensity:.9}),0,-3.55,0,lan);cr.scale.set(.85,1.75,.85);const fl=new THREE.PointLight('#ffb43a',0,11,1.3);fl.position.set(.5,-3.5,2.4);lan.add(fl);
  // all strips in one draw
- const im=new THREE.InstancedMesh(rb(1,1,1,.1),M('#ffffff',{fog:false,roughness:.55}),slabs.length);slabs.forEach(([m,c],i)=>{im.setMatrixAt(i,m);im.setColorAt(i,new THREE.Color(c))});im.castShadow=im.receiveShadow=true;im.frustumCulled=false;root.add(im);
- return{root,lan,light:fl,flameAt:()=>lan.localToWorld(V(0,-3.55,0))}}
+ const im=new THREE.InstancedMesh(rb(1,1,1,.1),M('#ffffff',{fog:false,roughness:.36}),slabs.length);slabs.forEach(([m,c],i)=>{im.setMatrixAt(i,m);im.setColorAt(i,new THREE.Color(c))});im.castShadow=im.receiveShadow=true;im.frustumCulled=false;root.add(im);
+ const base=slabs.map(([m])=>m.clone()),R4=new THREE.Matrix4(),Q4=new THREE.Matrix4();const sway=t=>{for(let i=0;i<base.length;i++){const y=base[i].elements[13];if(y>4.2)break;const k=1-y/4.4,a=Math.atan2(base[i].elements[12],base[i].elements[14]);R4.makeRotationY(.035*k*Math.sin(t*2.6+a*2-k*2));im.setMatrixAt(i,Q4.multiplyMatrices(R4,base[i]))}im.instanceMatrix.needsUpdate=true;lan.rotation.z=.1+.13*Math.sin(t*2.3);lan.rotation.x=.06*Math.sin(t*1.7+1)};
+ return{root,lan,sway,crystal:cr.material,light:fl,flameAt:()=>lan.localToWorld(V(0,-3.55,0))}}

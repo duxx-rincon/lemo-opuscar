@@ -1,8 +1,8 @@
-# Joined sound: opening (0-6 s) + scene 1 from 2.3 s, + scenes 2 to 8, over the user's background music, which runs through the dance too.
-# python3 audio_join.py <music file>   -> out/mix_join.wav (65.8 s)
+# Joined sound: opening (0-6 s, with 4.2 s inside the lamp put in at 3.05 s) + scene 1 from 2.3 s, + scenes 2 to 8, over the user's background music, which runs through the dance too.
+# python3 audio_join.py <music file>   -> out/mix_join.wav (70.0 s)
 import re,subprocess,sys,wave
 import numpy as np
-SR=48000;CUT=2.3;S2=9.7;S3=15.7;S4=21.7;S5=27.7;S6=36.7;S7=45.2;S8=57.8;DUR=S8+8
+SR=48000;CUT=2.3;IN=3.05;INS=4.2;S2=13.9;S3=19.9;S4=25.9;S5=31.9;S6=40.9;S7=49.4;S8=62.0;DUR=S8+8
 def fx(f,drop,out):
     s=[l for l in open(f).read().split('\n') if not any(d in l for d in drop)]
     s='\n'.join(s).replace("[0,.01,5.75,6],[0,1,1,0]","[0,.01,6],[0,1,1]").replace("[0,.01,8.75,9],[0,1,1,0]","[0,.01,9],[0,1,1]").replace("[0,.01,12.3,12.6],[0,1,1,0]","[0,.01,13],[0,1,1]").replace("[0,.01,8.25,8.5],[0,1,1,0]","[0,.01,9],[0,1,1]").replace(re.search(r"out/mix_\w+\.wav",'\n'.join(s))[0],out)
@@ -18,7 +18,7 @@ g=fx('audio_s5b.py',[],'out/fx_g.wav')
 v=fx('audio_s6.py',[],'out/fx_v.wav')
 y=fx('audio_s7.py',[],'out/fx_y.wav')
 o=fx('audio_s8.py',[],'out/fx_o.wav')
-N=int(DUR*SR);m=np.zeros((N,2));n=int(6*SR);m[:n]+=a[:n];c=b[int(CUT*SR):];c=c[:int((S2-6)*SR)];m[n:n+len(c)]+=c
+N=int(DUR*SR);m=np.zeros((N,2));i_=int(IN*SR);w_=int(INS*SR);n=int((6+INS)*SR);z=fx('audio_in.py',[],'out/fx_in.wav')[:w_];X_=int(.03*SR);f_=np.linspace(1,0,X_)[:,None];m[:i_]+=a[:i_];m[i_:i_+X_]+=a[i_:i_+X_]*f_;m[i_:i_+len(z)]+=z*rms(a)/rms(z)*1.2;q_=a[i_:n-w_].copy();q_[:X_]*=1-f_;m[i_+w_:n]+=q_[:n-i_-w_];c=b[int(CUT*SR):];c=c[:int((S2-6-INS)*SR)];m[n:n+len(c)]+=c
 e=int(S2*SR);m[e:e+len(d)]+=d[:N-e]*rms(b)/rms(d)
 e=int(S3*SR);m[e:e+len(f)]+=f[:N-e]*rms(b)/rms(f)
 e=int(S4*SR);m[e:e+len(h)]+=h[:N-e]*rms(b)/rms(h)

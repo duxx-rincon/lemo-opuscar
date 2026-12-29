@@ -17,6 +17,9 @@ thud(.12,.7)                                                                    
 def bell(f_,at,g,pan=0):T=np.arange(int(1.6*SR))/SR;add((np.sin(2*np.pi*f_*T)+.35*np.sin(2*np.pi*f_*2.76*T)*np.exp(-T*5)+.25*np.sin(2*np.pi*2*f_*T))*np.exp(-T*2.6),at,g,pan)
 def rise(at,d,g,lo=300,hi=1500):T=np.linspace(0,1,int(d*SR));add(nz(d,lo,hi)*np.sin(np.pi*T)**1.5,at,g,-.2,.2)
 bell(523.3,2.22,.5);rise(2.2,.9,.22)                                                    # the first one lets go
+def click(at,g=.5,pan=0):add(nz(.03,1500,9000)*env(.03,.05),at,g,pan);add(tone(310,.06,60),at,g*.5,pan)   # a flashlight switches on
+click(2.12,.9)
+for k_,a_ in enumerate((3.27,3.42,3.55,3.67,3.76,3.82)):click(a_,.6,(-1)**k_*.4)
 for k,(f_,a_) in enumerate(((587.3,3.22),(659.3,3.42),(784,3.62),(880,3.8),(1046.5,3.98))):bell(f_,a_,.36,(-1)**k*.4)
 P=[523.3,587.3,659.3,784,880,1046.5,1174.7,1318.5,1568]
 for k in range(70):bell(P[rs.randint(len(P))]*(1 if rs.rand()<.7 else 2),4.3+3.6*rs.rand()**1.3,.05+.05*rs.rand(),rs.rand()*1.6-.8)

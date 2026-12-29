@@ -31,6 +31,8 @@ export function oldLamp(sun){
  const hr=A(new THREE.TorusGeometry(1.7,.42,14,48),dk,0,28.4,0);for(let j=0;j<34;j++){const t=A(new THREE.TorusGeometry(1.25,.4,12,32),j%2?ir:dk,0,31+j*2.5,0);t.scale.y=1.4;t.rotation.y=j%2?PI/2:0}
  return ball}
 /* the tower: front face at z=zf, w wide, flat top (he stands there) at y=top */
+const DRAW=g=>{const c=512;g.fillStyle='#fff6df';g.fillRect(0,0,1024,1024);g.strokeStyle='#b98a3a';g.lineWidth=10;for(const r of[488,372,150]){g.beginPath();g.arc(c,c,r,0,7);g.stroke()}g.fillStyle='#3a2a22';for(let i=0;i<60;i++){g.save();g.translate(c,c);g.rotate(i*PI/30);g.fillRect(i%5?-3:-7,-484,i%5?6:14,i%5?20:32);g.restore()}g.font='700 98px Georgia, "DejaVu Serif", serif';g.textAlign='center';g.textBaseline='middle';['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'].forEach((n,i)=>{g.save();g.translate(c,c);g.rotate(i*PI/6);g.translate(0,-412);g.fillText(n,0,0);g.restore()});g.strokeStyle='#d9b56a';g.lineWidth=7;for(let i=0;i<12;i++){g.save();g.translate(c,c);g.rotate(i*PI/6);g.beginPath();g.ellipse(0,-262,34,100,0,0,7);g.stroke();g.restore()}};
+export const clockFace=()=>tex(1024,1024,DRAW);
 export function oldTower(TW,W0,zf,wall,K=1.5){
  const W=new THREE.Group();W.position.z=zf;W.scale.setScalar(K);W0.add(W);const {B,S,Cy,put}=TW,at=()=>{TW.at(0,0,zf);TW.H4.scale(new THREE.Vector3(K,K,K))},st='#efe0c2',st2='#d9c6a2',dk='#a98f6b',gd='#f2b53c',w=9,top=42;
  at();const box=(w,h,d,y,m)=>{const t=wall('stone','#d6c19a');t.repeat.set(w/4.6,h/4.6);const q=add(W,new THREE.BoxGeometry(w,h,d),M('#fff',{map:t}),0,y,-d/2);return q};
@@ -51,7 +53,7 @@ export function oldTower(TW,W0,zf,wall,K=1.5){
  // two tall windows with tracery, a row of small arches above
  for(const dy of[3.0,13.5])for(const s of[-1,1]){const x=s*1.85;arch(2.3,4.7,.26,st,x,9.25+dy,.02);arch(1.7,4.1,.34,'glass',x,9.45+dy,.02);B(.13,3.7,.14,st,x,11.3+dy,.38,.02);for(const y of[10.6,11.7])B(1.7,.12,.14,st,x,y+dy,.38,.02);put(new THREE.TorusGeometry(.38,.08,8,24),st,x,12.6+dy,.4);B(2.7,.24,.6,st2,x,9.15+dy,.25,.04)}
  // clock: roman numerals, gold rings, a pointed hood
- const R=2.75,cy=35.6,cz=.5;const face=tex(1024,1024,g=>{const c=512;g.fillStyle='#fff6df';g.fillRect(0,0,1024,1024);g.strokeStyle='#b98a3a';g.lineWidth=10;for(const r of[488,372,150]){g.beginPath();g.arc(c,c,r,0,7);g.stroke()}g.fillStyle='#3a2a22';for(let i=0;i<60;i++){g.save();g.translate(c,c);g.rotate(i*PI/30);g.fillRect(i%5?-3:-7,-484,i%5?6:14,i%5?20:32);g.restore()}g.font='700 98px Georgia, "DejaVu Serif", serif';g.textAlign='center';g.textBaseline='middle';['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'].forEach((n,i)=>{g.save();g.translate(c,c);g.rotate(i*PI/6);g.translate(0,-412);g.fillText(n,0,0);g.restore()});g.strokeStyle='#d9b56a';g.lineWidth=7;for(let i=0;i<12;i++){g.save();g.translate(c,c);g.rotate(i*PI/6);g.beginPath();g.ellipse(0,-262,34,100,0,0,7);g.stroke();g.restore()}});
+ const R=2.75,cy=35.6,cz=.5;const face=clockFace();
  const fm=M('#fff',{map:face});const f=new THREE.Mesh(new THREE.CircleGeometry(R,72),fm);f.position.set(0,cy,cz+.12);W.add(f);
  B(6.7,6.7,.3,st,0,cy,cz-.15,.08);for(const a of[-1,1])for(const b of[-1,1]){S(.42,gd,a*2.75,cy+b*2.75,cz+.02,[1,1,.5]);put(new THREE.TorusGeometry(.62,.09,8,24),dk,a*2.75,cy+b*2.75,cz+.04)}
  put(new THREE.TorusGeometry(R+.1,.3,16,80),gd,0,cy,cz+.1);put(new THREE.TorusGeometry(R+.46,.12,12,80),dk,0,cy,cz+.06);for(let i=0;i<24;i++)S(.11,'#fff1c4',Math.sin(i*PI/12)*(R+.1),cy+Math.cos(i*PI/12)*(R+.1),cz+.4);
