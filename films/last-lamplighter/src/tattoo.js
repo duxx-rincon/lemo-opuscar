@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import {rng} from './engine.js';
 const PI=Math.PI,INK='#221d1f';
-export function sleeveMaps(skin,sleeve,F=1024,H=2048,cut=.39){
+export function sleeveMaps(skin,sleeve,F=1024,H=2048,cut=.39,turn=0){
  const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]},[ink,g]=cv(F*4,H),r=rng(9);g.lineCap=g.lineJoin='round';
  const cutOut=f=>{g.globalCompositeOperation='destination-out';g.globalAlpha=1;f();g.globalCompositeOperation='source-over'},inkA=a=>{g.globalAlpha=a;g.fillStyle=g.strokeStyle=INK};
  // a lock or a leaf: from a to b, bent sideways, w wide; it hides what is under it, then gets shade at its root, an outline and a few hairs
@@ -44,7 +44,7 @@ export function sleeveMaps(skin,sleeve,F=1024,H=2048,cut=.39){
  for(const o of[-4,0,4])for(let e=0;e<4;e++){const x=F*(e+o); // on the four corners of the arm: scrolls that go from one side to the next
   scroll(x-120,Y(.47),1.12,.5,1);scroll(x+130,Y(.655),1.12,-2.5,-1);scroll(x-150,Y(.80),.92,.2,1);scroll(x+190,Y(.86),.72,2.6,1)}
  for(let i=0;i<4;i++){scroll(c(i)-170,Y(.87),.72,.4,1);scroll(c(i)+110,Y(.885),.6,-.5,-1)}
- rosette(c(0),Y(.575),1.12);lion(c(1),Y(.575),1.82);rosette(c(2),Y(.575),1.0);lion(c(3),Y(.575),1.7);
+ if(turn){lion(c(0),Y(.575),1.82);rosette(c(1),Y(.575),1.3);lion(c(2),Y(.575),1.7);rosette(c(3),Y(.575),1.2)}else{rosette(c(0),Y(.575),1.12);lion(c(1),Y(.575),1.82);rosette(c(2),Y(.575),1.0);lion(c(3),Y(.575),1.7)}
  for(let i=0;i<2400;i++){const x=r()*F*4,y=Y(.84+(r()-r())*.09);inkA(.45);g.beginPath();g.arc(x,y,2+r()*2.4,0,7);g.fill()}
  { // it fades out towards the hand
   g.globalCompositeOperation='destination-in';g.globalAlpha=1;const q=g.createLinearGradient(0,Y(.91),0,Y(.985));q.addColorStop(0,'#000');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(0,0,F*4,H);g.globalCompositeOperation='source-over'}
