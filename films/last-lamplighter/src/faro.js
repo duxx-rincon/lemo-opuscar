@@ -8,7 +8,7 @@ import {corolla,palm,poly} from './car.js';
 import {caco} from './cacomodel.js';
 const rd=window.__rd,PI=Math.PI,mm={},m=c=>mm[c]||(mm[c]=M(c)),mat=c=>typeof c==='string'?m(c):c,bx=(p,w,h,d,c,x,y,z,r=.02)=>add(p,rb(w,h,d,Math.min(r,w/2.01,h/2.01,d/2.01)),mat(c),x,y,z),cy=(p,a,b,h,c,x,y,z,n=40)=>add(p,new THREE.CylinderGeometry(a,b,h,n),mat(c),x,y,z),ball=(p,r,c,x,y,z)=>add(p,new THREE.SphereGeometry(r,24,18),mat(c),x,y,z),grp=(p,x=0,y=0,z=0)=>{const g=new THREE.Group();g.position.set(x,y,z);p.add(g);return g},still=q=>{q.traverse(o=>{if(o.isMesh)o.castShadow=false});return q};
 export const TW=-46,CARZ=13.2; // the tower and the row of the Corolla
-export const CUT=2.3,END=7.4,S1=2.2,tl=t=>t<S1?t:t+.1,CK=1.12;
+export const CUT=2.3,END=7.4,S1=2.2,C1=1.6,tl=t=>t<C1-1e-6?.42+t*(S1-.42)/C1:t-C1+CUT,CK=1.12;
 const s=new THREE.Scene();export {s as scene};
 s.fog=new THREE.Fog('#bfe4f7',120,420);s.background=tex(16,1024,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#1f74dc');q.addColorStop(.4,'#4fa9f0');q.addColorStop(.62,'#a5dbf8');q.addColorStop(1,'#d8f1fb');g.fillStyle=q;g.fillRect(0,0,w,h)});
 s.add(new THREE.HemisphereLight('#eaf4ff','#d8c3a8',1.7));const key=new THREE.DirectionalLight('#fff1d6',2.8);key.position.set(-26,46,30);key.target.position.set(0,0,-10);key.castShadow=true;key.shadow.mapSize.set(4096,4096);Object.assign(key.shadow.camera,{left:-46,right:46,top:46,bottom:-46,near:1,far:130});key.shadow.bias=-.0005;key.shadow.normalBias=.04;key.shadow.radius=2;s.add(key,key.target);
@@ -128,7 +128,7 @@ export function world(t){
  H.b.rotation.set(0,0,0);act(t);car.flag.rotation.x=Math.sin(t*2.3)*.14;
  birds.forEach((g,i)=>{g.position.set(-34+t*4.6+i*-3.4,31+i*1.1+Math.sin(t+i)*.4,-62-i*3);g.rotation.y=PI/2;g.w.forEach((w,k)=>w.rotation.z=(k?1:-1)*(.12+Math.sin(t*3.4-i*.7)*.3))})}
 /* the main character: out of the car, door shut, a few steps, hands up, hands down; then seen from behind */
-const SY=[[.75,.88],[.91,1.02],[1.05,1.17],[1.25,1.45],[1.5,1.88],[2.32,2.5],[2.54,2.7],[2.75,2.95],[3.0,3.3],[3.34,3.72],[3.76,3.95]]; // mouth: to be fitted to the voice
+const SY=[[.56,.70],[.74,.86],[.90,1.05],[1.12,1.36],[1.42,1.88],[2.32,2.5],[2.54,2.7],[2.75,2.95],[3.0,3.3],[3.34,3.72],[3.76,3.95]]; // mouth: to be fitted to the voice
 const key4=(t,L)=>{if(t<=L[0][0])return L[0].slice(1);for(let i=1;i<L.length;i++)if(t<L[i][0]){const u=ss(L[i-1][0],L[i][0],t);return L[i].slice(1).map((v,j)=>lerp(L[i-1][j+1],v,u))}return L[L.length-1].slice(1)};
 //          t    x     y     z      turn  sit  bend  size
 const OUT=[[.12,-.69,.18,13.76,PI,1,0,.74],[.32,-1.0,.16,13.5,PI*1.42,1,.35,.74],[.5,-2.0,-.02,13.6,PI*1.46,.55,.5,.80],[.7,-3.1,0,13.95,PI*1.22,0,.1,.90],[.95,-3.78,0,13.3,PI*.55,0,.02,.92],[1.18,-3.72,0,13.28,PI*.53,0,.13,.92],[1.36,-3.72,0,13.25,PI*.55,0,.05,.92],[1.88,-3.9,0,11.7,PI,0,0,.92]];
@@ -144,10 +144,10 @@ function act(t){const[x,y,z,a,q,bend,k]=key4(t,OUT);H.root.position.set(x,y,z);H
  H.setFace({eye:'blink',mouth:talk?(SY.indexOf(talk)%2?'x':'o'):t>1.9?'o':'x'})}
 /* camera and caption */
 const capT={},capt=x=>capT[x]||(capT[x]=tex(1080,300,g=>{g.font='128px Cap';const z=Math.min(128,128*960/g.measureText(x).width);g.font=z+'px Cap';g.textAlign='center';g.lineJoin='round';g.fillStyle=g.strokeStyle='#000';g.lineWidth=34;g.strokeText(x,540,196);g.lineWidth=24;g.strokeText(x,540,186);g.fillStyle='#e4ff1f';g.fillText(x,540,186)})),os=new THREE.Scene(),oq=new THREE.Mesh(new THREE.PlaneGeometry(2,2*300/1920),new THREE.MeshBasicMaterial({transparent:true,depthTest:false})),oc=new THREE.OrthographicCamera(-1,1,1,-1,-1,1);os.add(oq);
-export const WORDS=[[.75,1.2,'EN ESTE'],[1.2,2.2,'PUEBLO'],[2.3,2.95,'VETE PAL'],[2.95,4.1,'CARAJO...'],[4.35,4.85,'AQUÍ HAY'],[4.85,5.55,"MÁ' GRINGO"],[5.55,6.95,'QUE BORICUA']];
+export const WORDS=[[.55,1.1,'EN ESTE'],[1.1,2.2,'PUEBLO'],[2.3,2.95,'VETE PAL'],[2.95,4.1,'CARAJO...'],[4.35,4.85,'AQUÍ HAY'],[4.85,5.55,"MÁ' GRINGO"],[5.55,6.95,'QUE BORICUA']];
 const view=(p,l,f)=>{cam.fov=f;cam.near=.12;cam.far=900;cam.aspect=1080/1920;cam.position.set(...p);cam.lookAt(...l);cam.updateProjectionMatrix();rd.autoClear=true;rd.render(s,cam)};
 const K1=[[.3,2.9,1.2],[-2.35,1.5,13],40],K2=[[-3.25,2.55,3.6],[-3.85,1.62,11.7],39];
-// film time -> scene time: shot 1 is scene 0-2.2 s, shot 2 follows at once from 2.3 s (film: cut at 2.2 s, end at 7.3 s)
+// film time -> scene time: shot 1 is scene .42-2.2 s (he is already getting out and talks from .12 s), shot 2 follows at once from 2.3 s (film: cut at 1.6 s, end at 6.7 s)
 window.renderAt=T=>{const t=tl(T);world(t);
  if(t<CUT){key.position.set(-20,44,-34);key.target.position.set(0,0,12);const u=ease.io(clamp((t-.7)/1.25)),c=Math.max(0,t-2.25),L=(a,b)=>a.map((v,i)=>lerp(v,b[i],u));const p=L(K1[0],K2[0]);p[2]+=c*.25;const q=L(K1[1],K2[1]);q[0]+=9*Math.max(0,(t-2.08)/.12)**2;view(p,q,lerp(K1[2],K2[2],u))}
  else{key.position.set(-26,46,30);key.target.position.set(0,0,-10);const d=t-CUT,u=ease.io(clamp((t-4.1)/1.4)),w=ss(.2,1,u),z=lerp(19.35-d*.3,3.4,u)-Math.max(0,t-5.4)*.45,x=lerp(-3.25,.0,u),y=lerp(3.3,3.7,w),wh=Math.max(0,1-d/.2)**2.2; // wh: the end of the whip
