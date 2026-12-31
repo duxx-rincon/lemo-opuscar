@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import {V,rng} from './engine.js';
 import {M,add,rb,tex,cam} from './clean.js';
-import {caco} from './caco.js';
+import {caco} from './cacomodel.js';
 import {corolla,palm} from './car.js';
 const rd=window.__rd,PI=Math.PI,mm={},m=c=>mm[c]||(mm[c]=M(c)),mat=c=>typeof c==='string'?m(c):c,bx=(p,w,h,d,c,x,y,z,r=.02)=>add(p,rb(w,h,d,Math.min(r,w/2.01,h/2.01,d/2.01)),mat(c),x,y,z),cy=(p,a,b,h,c,x,y,z,n=40)=>add(p,new THREE.CylinderGeometry(a,b,h,n),mat(c),x,y,z),grp=(p,x=0,y=0,z=0)=>{const g=new THREE.Group();g.position.set(x,y,z);p.add(g);return g};
 /* a Puerto Rican street: cement houses with iron grilles, palms, hills, a power line */
