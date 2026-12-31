@@ -1,5 +1,5 @@
-// Puerto Rico film, opening: 1) from the lighthouse towards the parking lot: he gets out of his Corolla ("En este pueblo..."), throws up his hands ("vete pal carajo...");
-// 2) from behind him, past his shoulder: the Rincon lighthouse full of tourists ("aqui hay ma' gringo que boricua").
+// Puerto Rico film, opening: 1) from the lighthouse towards the parking lot: he gets out of his Corolla ("En este pueblo..."); the camera whips round;
+// 2) from behind him, the Rincon lighthouse full of tourists: he throws up his hands ("vete pal carajo..."), then the camera goes past him ("aqui hay ma' gringo que boricua").
 import * as THREE from 'three';
 import {V,sculpt,rng,clamp,lerp,ss,ease} from './engine.js';
 import {M,add,rb,tex,cam,person,shell,bun} from './clean.js';
@@ -8,7 +8,7 @@ import {corolla,palm,poly} from './car.js';
 import {caco} from './cacomodel.js';
 const rd=window.__rd,PI=Math.PI,mm={},m=c=>mm[c]||(mm[c]=M(c)),mat=c=>typeof c==='string'?m(c):c,bx=(p,w,h,d,c,x,y,z,r=.02)=>add(p,rb(w,h,d,Math.min(r,w/2.01,h/2.01,d/2.01)),mat(c),x,y,z),cy=(p,a,b,h,c,x,y,z,n=40)=>add(p,new THREE.CylinderGeometry(a,b,h,n),mat(c),x,y,z),ball=(p,r,c,x,y,z)=>add(p,new THREE.SphereGeometry(r,24,18),mat(c),x,y,z),grp=(p,x=0,y=0,z=0)=>{const g=new THREE.Group();g.position.set(x,y,z);p.add(g);return g},still=q=>{q.traverse(o=>{if(o.isMesh)o.castShadow=false});return q};
 export const TW=-46,CARZ=13.2; // the tower and the row of the Corolla
-export const CUT=4.15,END=7.6,CK=1.12;
+export const CUT=2.3,END=7.4,CK=1.12;
 const s=new THREE.Scene();export {s as scene};
 s.fog=new THREE.Fog('#bfe4f7',120,420);s.background=tex(16,1024,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#1f74dc');q.addColorStop(.4,'#4fa9f0');q.addColorStop(.62,'#a5dbf8');q.addColorStop(1,'#d8f1fb');g.fillStyle=q;g.fillRect(0,0,w,h)});
 s.add(new THREE.HemisphereLight('#eaf4ff','#d8c3a8',1.7));const key=new THREE.DirectionalLight('#fff1d6',2.8);key.position.set(-26,46,30);key.target.position.set(0,0,-10);key.castShadow=true;key.shadow.mapSize.set(4096,4096);Object.assign(key.shadow.camera,{left:-46,right:46,top:46,bottom:-46,near:1,far:130});key.shadow.bias=-.0005;key.shadow.normalBias=.04;key.shadow.radius=2;s.add(key,key.target);
@@ -135,20 +135,21 @@ const OUT=[[.28,-.69,.18,13.76,PI,1,0,.74],[.52,-1.0,.16,13.5,PI*1.42,1,.35,.74]
 function act(t){const[x,y,z,a,q,bend,k]=key4(t,OUT);H.root.position.set(x,y,z);H.root.rotation.y=a;H.root.scale.setScalar(k);car.door.rotation.y=-1.36*ss(.08,.42,t)*(1-ss(1.28,1.6,t)**1.6);
  // legs: sitting -> steps
  const go=ss(.9,1.1,t)*(1-ss(1.95,2.15,t)),ph=(t-.9)*9.6,w=Math.sin(ph)*go;H.legs[0].rotation.set(-1.5*q+w*.55,0,-.05);H.legs[1].rotation.set(-1.5*q-w*.55,0,.05);if(q<.01)H.root.position.y=-.1*k*w*w;
- const talk=SY.find(([a,b])=>t>=a&&t<b),up=ss(2.38,2.68,t)*(1-ss(3.62,3.9,t)),no=ss(2.6,2.85,t)*(1-ss(3.7,3.95,t)),sag=ss(3.7,3.98,t);
+ const talk=SY.find(([a,b])=>t>=a&&t<b),up=ss(2.42,2.72,t)*(1-ss(3.66,3.94,t)),no=ss(2.6,2.85,t)*(1-ss(3.7,3.95,t)),sag=ss(3.7,3.98,t)*(1-ss(4.15,4.4,t));
  H.tor.rotation.set(bend-.07*up+.07*sag,0,0);
  H.arms[0].rotation.set(-.5*q-w*.45-.25*up,0,-.07-2.25*up+.10*Math.sin((t-2.6)*11)*up);H.arms[1].rotation.set(-.5*q+w*.45-.25*up-.9*ss(1.2,1.4,t)*(1-ss(1.5,1.75,t)),0,.07+2.25*up-.10*Math.sin((t-2.6)*11)*up);
  H.b.position.y=-.03*sag;H.head.rotation.set(-bend*.6-.10*up+(talk?-.03:0)+.16*sag,.30*Math.sin((t-2.6)*5.4)*no+.35*ss(1.2,1.6,t)*(1-ss(1.95,2.3,t)),.05*Math.sin((t-2.6)*5.4)*no);
- if(t>=CUT){const u=t-CUT,pt=ss(.15,.5,u);H.root.position.set(-3.9,0,10.95);H.root.rotation.y=PI;H.legs.forEach((l,i)=>l.rotation.set(0,0,(i?1:-1)*.05));H.arms[0].rotation.set(-1.5*pt+.05*Math.sin(u*9)*pt,0,-.07-.1*pt);H.arms[1].rotation.set(0,0,.07);H.tor.rotation.set(0,0,0);H.head.rotation.set(.04,.35-.65*ss(0,.8,u),0)}
+ if(t>4.1){const pt=ss(4.2,4.55,t);H.arms[0].rotation.x-=1.5*pt-.05*Math.sin(t*9)*pt;H.arms[0].rotation.z-=.1*pt;H.head.rotation.y+=-.3*pt}
  H.setFace({eye:'blink',mouth:talk?(SY.indexOf(talk)%2?'x':'o'):t>1.9?'sad':'x'})}
 /* camera and caption */
 const capT={},capt=x=>capT[x]||(capT[x]=tex(1080,300,g=>{g.font='128px Cap';const z=Math.min(128,128*960/g.measureText(x).width);g.font=z+'px Cap';g.textAlign='center';g.lineJoin='round';g.fillStyle=g.strokeStyle='#000';g.lineWidth=34;g.strokeText(x,540,196);g.lineWidth=24;g.strokeText(x,540,186);g.fillStyle='#e4ff1f';g.fillText(x,540,186)})),os=new THREE.Scene(),oq=new THREE.Mesh(new THREE.PlaneGeometry(2,2*300/1920),new THREE.MeshBasicMaterial({transparent:true,depthTest:false})),oc=new THREE.OrthographicCamera(-1,1,1,-1,-1,1);os.add(oq);
-export const WORDS=[[.5,1.1,'EN ESTE'],[1.1,2.1,'PUEBLO...'],[2.45,3.0,'VETE PAL'],[3.0,4.05,'CARAJO...'],[4.5,5.0,'AQUÍ HAY'],[5.0,5.7,"MÁ' GRINGO"],[5.7,7.1,'QUE BORICUA']];
+export const WORDS=[[.5,1.1,'EN ESTE'],[1.1,2.2,'PUEBLO...'],[2.5,3.05,'VETE PAL'],[3.05,4.1,'CARAJO...'],[4.35,4.85,'AQUÍ HAY'],[4.85,5.55,"MÁ' GRINGO"],[5.55,6.95,'QUE BORICUA']];
 const view=(p,l,f)=>{cam.fov=f;cam.near=.12;cam.far=900;cam.aspect=1080/1920;cam.position.set(...p);cam.lookAt(...l);cam.updateProjectionMatrix();rd.autoClear=true;rd.render(s,cam)};
 const K1=[[.9,3.0,-1.2],[-1.75,1.55,13],45],K2=[[-3.25,2.55,2.85],[-3.85,1.62,10.95],39];
 window.renderAt=t=>{world(t);
- if(t<CUT){key.position.set(-20,44,-34);key.target.position.set(0,0,12);const u=ease.io(clamp((t-.55)/1.7)),c=Math.max(0,t-2.25),L=(a,b)=>a.map((v,i)=>lerp(v,b[i],u));const p=L(K1[0],K2[0]);p[2]+=c*.25;view(p,L(K1[1],K2[1]),lerp(K1[2],K2[2],u))}
- else{key.position.set(-26,46,30);key.target.position.set(0,0,-10);const d=t-CUT,u=ease.io(clamp((d-.6)/1.35)),w=ss(.2,1,u),z=lerp(15.5-d*.3,3.4,u)-Math.max(0,d-1.8)*.45,x=lerp(-2.95,.0,u),y=2.95+.75*w;view([x,y,z],[lerp(-1.6,0,u),lerp(6.5,10.6,w),TW],lerp(50,55,u))}
+ if(t<CUT){key.position.set(-20,44,-34);key.target.position.set(0,0,12);const u=ease.io(clamp((t-.55)/1.7)),c=Math.max(0,t-2.25),L=(a,b)=>a.map((v,i)=>lerp(v,b[i],u));const p=L(K1[0],K2[0]);p[2]+=c*.25;const q=L(K1[1],K2[1]);q[0]+=9*Math.max(0,(t-2.17)/.13)**2;view(p,q,lerp(K1[2],K2[2],u))}
+ else{key.position.set(-26,46,30);key.target.position.set(0,0,-10);const d=t-CUT,u=ease.io(clamp((t-4.1)/1.4)),w=ss(.2,1,u),z=lerp(18.6-d*.3,3.4,u)-Math.max(0,t-5.4)*.45,x=lerp(-3.25,.0,u),y=lerp(3.3,3.7,w),wh=Math.max(0,1-d/.2)**2.2; // wh: the end of the whip
+  view([x,y,z],[lerp(-2.3,0,u)+46*wh,lerp(2.6,10.6,w),TW],lerp(50,55,u))}
  for(const[a,b,x]of WORDS)if(t>=a&&t<b){oq.material.map=capt(x);oq.material.needsUpdate=true;const k=clamp((t-a)/.1);oq.scale.setScalar(.85+.15*ease.out(k));oq.position.y=1-2*.80;rd.autoClear=false;rd.render(os,oc);rd.autoClear=true}};
 /* close looks for checking: the groups one by one */
 window.pic=i=>{const t=[.4,.6,.72,.85,1.0,1.2,1.35,1.5][i];world(t);key.position.set(-20,44,-34);key.target.position.set(0,0,12);const L=[[-4.6,3.4,5.6],[-1.9,1.3,13],46];view(...L)};
