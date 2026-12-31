@@ -25,10 +25,10 @@ for k in range(9):
     a=1.9+k*.52+rs.uniform(-.03,.03);x=nrm(band(nz(),180,1500))*np.exp(-np.maximum(t-a,0)*45)*(t>=a)*.05;put(x,rs.uniform(-.6,.6))
 # car door: latch and creak, then shut; his steps; cloth when the hands go up and fall
 def hit(at,lo,hi,dec,g,p=0.):put(nrm(band(nz(),lo,hi)*np.exp(-np.maximum(t-at,0)*dec)*(t>=at))*g,p)
-hit(.81,45,190,17,.42,-.35);hit(.81,500,2600,55,.16,-.35);hit(.85,1200,4200,80,.06,-.35)
-for a in(.23,.41,.99,1.19,1.38):hit(a,90,900,42,.12)
+hit(.02,900,4200,70,.10,-.1);hit(.05,150,700,40,.08,-.1);hit(1.28,45,190,17,.42,-.35);hit(1.28,500,2600,55,.16,-.35);hit(1.32,1200,4200,80,.06,-.35)
+for a in(.80,1.0,1.46):hit(a,90,900,42,.12)
 put(nrm(band(nz(),300,3200))*np.exp(-((t-1.59)/.075)**2)*.20)   # the camera whips round
 put(nrm(band(nz(),500,2600))*np.exp(-((t-1.72)/.09)**2)*.05);put(nrm(band(nz(),500,2600))*np.exp(-((t-3.1)/.10)**2)*.05);hit(3.23,90,500,40,.10)
 x=np.stack([L,R],1);x*=np.minimum(1,t/.04)[:,None]*np.minimum(1,(D-t)/.05)[:,None];x=np.tanh(x*1.6);x*=.5/np.abs(x).max()
 os.makedirs('out/pr',exist_ok=True);w=wave.open('out/pr/scene1.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype('<i2').tobytes())
-for a,b in((0,.7),(.8,1),(1.6,3.3),(4.8,6.7)):print(a,b,'rms',round(float(np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())),3))
+for a,b in((0,.7),(1.25,1.4),(1.6,3.3),(4.8,6.7)):print(a,b,'rms',round(float(np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())),3))
