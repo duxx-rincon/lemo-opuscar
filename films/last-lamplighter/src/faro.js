@@ -25,7 +25,7 @@ const aspT=wrap(tex(512,512,(g,w,h)=>{g.fillStyle='#6b6f78';g.fillRect(0,0,w,h);
 // parking lot: a sidewalk, a first row that faces the lighthouse, two aisles and a double row
 bx(s,150,.24,2.2,'#ded9cc',0,.06,8.0,.04);for(let x=-60;x<61;x+=3)bx(s,.04,.01,2.2,'#bdb7a8',x,.182,8,.004);
 const ST=3.9,LOT=[[12.9,7.2],[28.2,7.0],[35.4,7.0],[50.4,7.0]];
-for(const[z,l]of LOT){for(let i=-10;i<11;i++)bx(s,.16,.012,l,'#fbfbf6',(i+.5)*ST,.02,z,.004)}for(let i=-10;i<11;i++)for(const z of[9.85,31.2,32.4,53.4])bx(s,2,.2,.3,'#f2c93a',i*ST,.12,z,.07);bx(s,82,.012,.16,'#fbfbf6',0,.02,31.8,.004);
+for(const[z,l]of LOT){for(let i=-10;i<11;i++)bx(s,.16,.012,l,'#fbfbf6',(i+.5)*ST,.02,z,.004)}for(let i=-10;i<11;i++)for(const z of[9.85,31.2,32.4,53.4])bx(s,2,.2,.3,'#f2c93a',i*ST,.12,z,.07);for(let i=0;i<20;i++)bx(s,4.1,.012,.16,'#fbfbf6',-38.95+i*4.1,.02,31.8,.004);
 for(const z of[20.6,42.9])for(let i=-3;i<4;i++){const g=grp(s,i*11+4,.021,z),u=z<30?1:-1,q=add(g,new THREE.ShapeGeometry(poly([[-1.7,-.12],[.5,-.12],[.5,-.5],[1.7,0],[.5,.5],[.5,.12],[-1.7,.12]])),m('#fbfbf6'));q.rotation.x=-PI/2;q.rotation.z=u>0?0:PI;q.castShadow=false}
 for(const x of[-19.5,19.5,-39]){const g=grp(s,x,0,31.8);bx(g,3.2,.3,13,'#ded9cc',0,.1,0,.1);bx(g,2.7,.1,12.5,'#7fb04a',0,.24,0,.04)}
 for(const x of[-9.7,9.7,-29]){cy(s,.11,.15,8.4,'#8f98a6',x+0,4.2,31.8,16);for(const u of[-1,1]){bx(s,.12,.12,1.9,'#8f98a6',x,8.3,31.8+u*.9,.03);bx(s,.5,.14,.9,'#e9edf3',x,8.24,31.8+u*2,.05)}}
@@ -155,4 +155,5 @@ window.renderAt=T=>{const t=tl(T);world(t);
  for(const[a,b,x]of WORDS)if(t>=a&&t<b){oq.material.map=capt(x);oq.material.needsUpdate=true;const k=clamp((t-a)/.1);oq.scale.setScalar(.85+.15*ease.out(k));oq.position.y=1-2*.80;rd.autoClear=false;rd.render(os,oc);rd.autoClear=true}};
 /* close looks for checking: the groups one by one */
 window.pic=i=>{const t=[.3,.55,.75,.95,1.1,1.22,1.34,1.6][i];world(t);key.position.set(-20,44,-34);key.target.position.set(0,0,12);const L=[[-5.6,3.2,6.4],[-2.9,1.3,13],46];view(...L)};
-window.ready=true;
+export {P,H,key,view,capt,os,oq,oc,folk,sunhat,long,full,bx,cy,ball,grp,walk,put,arm,car,dog,m,mm,visor,fanny};
+window.ready=!window.__more;
