@@ -50,7 +50,7 @@ function act(t){pose(N);pose(H);pose(G);pose(B);const w=W0+t;world(w);pose(H);po
  // his friend: proud of him at first; then he has to hide his laughter
  {const nod=Math.max(0,Math.sin((t-2.0)*9))*ss(1.9,2.1,t)*(1-ss(3.2,3.5,t));
   if(t<TB){put(N,NX,NZ,lerp(2.5,.55,ss(.25,.6,t)));N.head.rotation.set(.02+.14*nod,lerp(.3,.25,ss(1.1,1.4,t))-.25*ss(2.5,2.8,t),.05*Math.sin(t*2));const f=ss(1.6,1.9,t)*(1-ss(3.3,3.6,t));N.arms[0].rotation.set(-1.9*f-.1*nod*f,0,-.07+.1*f);N.b.rotation.z=Math.sin(t*2.2)*.012;N.setFace({eye:'blink',mouth:t<1.2?'x':'smile'})}
-  else if(t>=TD){const c=ss(8.75,9.05,t),sh=Math.sin(t*26)*ss(9.0,9.2,t);put(N,-2.95,Z-.1,PI-.12*c);N.head.rotation.set(.22*c+.03*sh,lerp(.45,-.2,c),.05*c);N.arms[0].rotation.set(-.1*c,0,-.07-.03*sh);N.arms[1].rotation.set(-2.3*c,0,.07-.62*c);N.tor.rotation.x=.12*c;N.b.position.y=.018*Math.abs(sh);N.setFace({eye:'happy',mouth:t<8.7?'x':'grit'})}else N.root.visible=false}
+  else if(t>=TD){const c=ss(8.75,9.05,t),sh=Math.sin(t*26)*ss(9.0,9.2,t);put(N,-3.6,Z+.9,PI-.3-.12*c);N.head.rotation.set(.22*c+.03*sh,lerp(.45,-.2,c),.05*c);N.arms[0].rotation.set(-.1*c,0,-.07-.03*sh);N.arms[1].rotation.set(-2.3*c,0,.07-.62*c);N.tor.rotation.x=.12*c;N.b.position.y=.018*Math.abs(sh);N.setFace({eye:'happy',mouth:t<8.7?'x':'grit'})}else N.root.visible=false}
  // she
  if(!far){const u=ss(0,.42,t),x=lerp(2.0,.92,u),st=(1-ss(.3,.45,t))*Math.sin(t*15);put(G,x,Z,-1.0);G.legs[0].rotation.x=st*.5;G.legs[1].rotation.x=-st*.5;const gv=ss(.2,.6,t),bk=ss(2.55,2.95,t);G.arms[1].rotation.set(-1.38*gv*(1-bk),0,.07-.10*gv);G.arms[0].rotation.set(-.3*ss(2.7,3.1,t),0,-.07);G.head.rotation.set(-.04,-.08,.07*Math.sin(t*2.2)+.12*ss(1.5,2.2,t));
   if(t>3.1){G.head.rotation.z=.16*ss(3.1,3.4,t);G.arms[0].rotation.x=-.3}}
@@ -61,14 +61,16 @@ function act(t){pose(N);pose(H);pose(G);pose(B);const w=W0+t;world(w);pose(H);po
  // phone
  s.updateMatrixWorld(true);const g=ss(2.4,2.62,t);hG.getWorldPosition(v1);hR.getWorldPosition(v2);hG.getWorldQuaternion(q1);hR.getWorldQuaternion(q2);ph.position.copy(v1.lerp(v2,g));ph.quaternion.copy(q1.slerp(q2,g));if(t<2.62)ph.rotateY(-.5*(1-g));
  const n=t<4.32?'':t<4.86?'7':t<5.44?'78':'787',k=t>4.32&&t<4.5?'7':t>4.86&&t<5.04?'8':t>5.44&&t<5.62?'7':'';scr.material.map=t<3.3?idle:dial(n&&n.length===3?'787':n,k);scr.material.needsUpdate=true}
-export const view=(p,l,f,n=1.2)=>{cam.fov=f;cam.near=n;cam.far=900;cam.aspect=1080/1920;cam.position.set(...p);cam.lookAt(...l);cam.updateProjectionMatrix();rd.autoClear=true;rd.render(s,cam)};
+// the characters are always nearest: they are drawn once more on top, so that far hairline things (parking lines, kerbs) cannot shine through them
+let L1=0;const top=()=>{if(!L1){L1=1;s.traverse(o=>{if(o.isLight)o.layers.enable(1)});[H.root,N.root,G.root,B.root,ph].forEach(g=>g.traverse(o=>o.layers.enable(1)))}const b=s.background;s.background=null;rd.shadowMap.autoUpdate=false;rd.autoClear=false;rd.clearDepth();cam.layers.set(1);rd.render(s,cam);cam.layers.set(0);rd.autoClear=true;rd.shadowMap.autoUpdate=true;s.background=b};
+export const view=(p,l,f,n=1.2)=>{cam.fov=f;cam.near=n;cam.far=900;cam.aspect=1080/1920;cam.position.set(...p);cam.lookAt(...l);cam.updateProjectionMatrix();rd.autoClear=true;rd.render(s,cam);top()};
 const vc=new THREE.PerspectiveCamera(46,780/1620,1.2,900);
 export const front=()=>{key.position.set(-26,46,30);key.target.position.set(0,0,-10)};export const rear=()=>{MIDL.forEach(q=>q.visible=false);key.position.set(-20,44,-34);key.target.position.set(0,0,0)};
 export function shot(t){act(t);front();
- if(t<TB){const u=ease.io(clamp((t-.9)/2.6)),p=1-.0;view([lerp(-.1,-.4,u),lerp(2.0,2.1,u),lerp(7.1,5.9,u)],[lerp(-.4,-.68,u),lerp(3.35,2.75,u),Z],44)}
+ if(t<TB){const u=ease.io(clamp((t-.9)/2.6)),p=1-.0;view([lerp(-3.1,-2.6,u),lerp(1.7,1.9,u),lerp(6.8,5.9,u)],[lerp(-.75,-.65,u),lerp(2.4,2.2,u),Z-.3],53)}
  else if(t<TC){const c=H.b.localToWorld(V(-.42,3.05,.0)),d=ph.position.clone(),e=(t-TB)*.05;ph.up.set(0,1,0);ph.lookAt(c.x,c.y,c.z);ph.translateY(.34);ph.updateMatrixWorld(true);d.copy(ph.localToWorld(V(0,-.12,0)));H.arms[1].visible=false;typ.visible=true;{const T=[[4.32,-.12],[4.86,0],[5.44,-.12]],k=T.reduce((m,[a])=>Math.max(m,tap(t,a+.03)),0);let x=-.12;x=lerp(x,0,ss(4.5,4.75,t));x=lerp(x,-.12,ss(5.05,5.32,t));typ.position.set(x+.05*(1-k),-.13-.05*(1-k),.05+.12*(1-k))}const out=1.9*Math.max(0,(t-TC+.1)/.1)**2;c.lerp(d,e);H.head.visible=false;view([c.x,c.y,c.z],[d.x-out,d.y+out*.6,d.z-.02],50,.2)}
- else if(t<TD){const d=t-TC,w=Math.max(0,1-d/.2)**2.2;H.root.visible=ph.visible=false;view([-.35,2.35,-2.6-d*.35],[.05+13*w,3.5,-11],43)}
- else if(t<TE){const d=t-TD,u=ss(0,2.2,d),o=ease.io(clamp((t-8.85)/.6));rear();view([lerp(-.75,-2.1,o),2.35,lerp(-7.6,-7.0,u)-4.9*o],[lerp(-.92,-2.12,o),lerp(2.12,2.2,u)-.1*o,Z],lerp(34,37,o))}
+ else if(t<TD){const d=t-TC,w=Math.max(0,1-d/.2)**2.2;H.root.visible=ph.visible=false;view([-2.2+.15*d,1.9,-1.0-d*.4],[0+13*w,2.9,-11],46)}
+ else if(t<TE){const d=t-TD,u=ss(0,2.2,d);rear();view([lerp(2.5,2.2,u),1.45,lerp(-10.1,-9.5,u)],[-2.0,1.75,-2.7],47)}
  else{const tp=Math.min(t,CLICK);act(tp);H.root.visible=ph.visible=false;vc.position.set(-.2,2.1,-3.0);vc.lookAt(.05,3.15,-11);vc.updateMatrixWorld();rd.setRenderTarget(rt);rd.autoClear=true;rd.render(s,vc);rd.setRenderTarget(null);act(t);
   const c=V(-.35,2.45,-2.2),d=V(-.33,2.32,-3.5);H.head.visible=false;H.arms.forEach((a,i)=>{a.position.set((i?1:-1)*.60,1.12,.62);a.rotation.set(-1.62,0,(i?-1:1)*.30)});put(H,-.34,-2.35+.0,PI);
   ph.position.copy(d);ph.position.y+=.006*Math.sin(t*4);ph.up.set(0,1,0);ph.lookAt(c.x,c.y,c.z);scr.material.map=rt.texture;scr.material.needsUpdate=true;ui.visible=t<CLICK;wh.visible=t>=CLICK;wh.material.opacity=clamp(1-(t-CLICK)/.22);view([c.x,c.y,c.z],[d.x,d.y+.02,d.z],46,.3)}}

@@ -28,10 +28,11 @@ function act(t){world(W0+t);for(const p of[H,N]){pose(p);p.head.position.z=0;p.r
  // the one with the phone comes in from the right
  G.root.visible=ph.visible=t>=TC;{const u=clamp((t-2.95)/.8),x=lerp(3.7,1.4,u),w=Math.sin(t*15);put(G,x,-3,-1.2,-.06*w*w);G.legs[0].rotation.x=w*.5;G.legs[1].rotation.x=-w*.5;const h=ss(3.55,3.75,t);G.arms[0].rotation.set(-w*.3*(1-h),0,-.07);G.arms[1].rotation.set(-.9,0,.07);G.setFace({mouth:'smile'});G.root.updateMatrixWorld(true);const o=G.arms[1];o.localToWorld(ph.position.set(0,-.84,.3));const q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(-1,0,0),V(0,0,1),V(0,1,0)));ph.quaternion.copy(o.getWorldQuaternion(new THREE.Quaternion()).multiply(q))}
  for(const k of['mapM','mapW','photo','girl','old'])P[k].root.visible=t<TB-.2||t>=TC;if(t<TB||t>=TC)P.girl.root.visible=P.old.root.visible=false;P.s1.root.visible=P.s2.root.visible=t<TC;if(t>=TB-.2&&t<TC){P.phoneM.root.position.x+=1.7;P.phoneW.root.position.x+=1.7}return z0-d}
+// every shot is at an angle and far enough to see both from head to foot
 function shot(t){const z=act(t);
- if(t<TB){rear();const w=1.0*Math.max(0,(t-1.6)/.12)**2;view([-1.85,2.2,z-8.0],[-2.0+9*w,2.15,z],47)}
- else if(t<TC){front();const d=t-TB,w=Math.max(0,1-d/.16)**2.2;view([-1.94,2.75,3.3-d*.25],[-1.94+9*w,2.3,-21],lerp(30,25,ss(.1,1,d)))}
- else{rear();const u=ss(3.25,3.6,t);view([lerp(-1.8,-.3,u),2.35,-10.9-.3*u],[lerp(-1.93,-.02,u),2.25,-3],lerp(45,47,u))}}
+ if(t<TB){rear();const w=Math.max(0,(t-1.6)/.12)**2,u=ss(0,1.7,t);view([lerp(3.7,3.0,u),lerp(1.0,1.25,u),z-7.3],[-1.95-12*w,1.75,z-3*w],46)}
+ else if(t<TC){front();const d=t-TB,w=Math.max(0,1-d/.16)**2.2;view([-5.3+.15*d,3.3,5.8-d*.3],[-2.6-9*w,1.9,-3.2],55)}
+ else{rear();const u=ease.io(clamp((t-3.15)/.55)),a=lerp(-.62,.16,u),r=lerp(8.3,11.2,u),cx=lerp(-1.95,-.85,u);view([cx+Math.sin(a)*r,lerp(.95,1.7,u),-3-Math.cos(a)*r],[cx,lerp(1.85,1.7,u),-3],lerp(46,54,u))}}
 window.renderAt=t=>{shot(t);for(const[a,b,x]of WORDS)if(t>=a&&t<b){oq.material.map=capt(x);oq.material.needsUpdate=true;oq.scale.setScalar(.85+.15*ease.out(clamp((t-a)/.1)));oq.position.y=1-2*.80;rd.autoClear=false;rd.render(os,oc);rd.autoClear=true}};
 window.pic=i=>{act(2.2);F.root.visible=true;front();const p=F.root.position;view([p.x+[0,4,0][i],2,p.z+[5,0,-5][i]],[p.x,1.5,p.z],36)};
 window.ready=true;
