@@ -6,6 +6,7 @@ import {M,add,rb,tex,cam,person,shell,bun} from './clean.js';
 import {messy,pig,afro,short,glasses,shades,dome} from './cast.js';
 import {corolla,palm,poly} from './car.js';
 import {caco} from './cacomodel.js';
+import {pana} from './panamodel.js';
 const rd=window.__rd,PI=Math.PI,mm={},m=c=>mm[c]||(mm[c]=M(c)),mat=c=>typeof c==='string'?m(c):c,bx=(p,w,h,d,c,x,y,z,r=.02)=>add(p,rb(w,h,d,Math.min(r,w/2.01,h/2.01,d/2.01)),mat(c),x,y,z),cy=(p,a,b,h,c,x,y,z,n=40)=>add(p,new THREE.CylinderGeometry(a,b,h,n),mat(c),x,y,z),ball=(p,r,c,x,y,z)=>add(p,new THREE.SphereGeometry(r,24,18),mat(c),x,y,z),grp=(p,x=0,y=0,z=0)=>{const g=new THREE.Group();g.position.set(x,y,z);p.add(g);return g},still=q=>{q.traverse(o=>{if(o.isMesh)o.castShadow=false});return q};
 export const TW=-46,CARZ=13.2; // the tower and the row of the Corolla
 export const CUT=2.3,END=7.4,C1=1.6,tl=t=>t<C1-1e-6?t:t-C1+CUT,CK=1.12;
@@ -25,7 +26,7 @@ const aspT=wrap(tex(512,512,(g,w,h)=>{g.fillStyle='#6b6f78';g.fillRect(0,0,w,h);
 // parking lot: a sidewalk, a first row that faces the lighthouse, two aisles and a double row
 bx(s,150,.24,2.2,'#ded9cc',0,.06,8.0,.04);for(let x=-60;x<61;x+=3)bx(s,.04,.01,2.2,'#bdb7a8',x,.182,8,.004);
 const ST=3.9,LOT=[[12.9,7.2],[28.2,7.0],[35.4,7.0],[50.4,7.0]];
-for(const[z,l]of LOT){for(let i=-10;i<11;i++)bx(s,.16,.012,l,'#fbfbf6',(i+.5)*ST,.02,z,.004)}for(let i=-10;i<11;i++)for(const z of[9.85,31.2,32.4,53.4])bx(s,2,.2,.3,'#f2c93a',i*ST,.12,z,.07);for(let i=0;i<20;i++)bx(s,4.1,.012,.16,'#fbfbf6',-38.95+i*4.1,.02,31.8,.004);
+for(const[z,l]of LOT){for(let i=-10;i<11;i++)bx(s,.16,.012,l,'#fbfbf6',(i+.5)*ST,.02,z,.004)}for(let i=-10;i<11;i++)for(const z of[9.85,31.2,32.4,53.4])bx(s,2,.2,.3,'#f2c93a',i*ST,.12,z,.07);export const MIDL=[];for(let i=0;i<20;i++)MIDL.push(bx(s,4.1,.012,.16,'#fbfbf6',-38.95+i*4.1,.02,31.8,.004)); // seen flat from afar it is thinner than a pixel and shines through things: the low shots hide it
 for(const z of[20.6,42.9])for(let i=-3;i<4;i++){const g=grp(s,i*11+4,.021,z),u=z<30?1:-1,q=add(g,new THREE.ShapeGeometry(poly([[-1.7,-.12],[.5,-.12],[.5,-.5],[1.7,0],[.5,.5],[.5,.12],[-1.7,.12]])),m('#fbfbf6'));q.rotation.x=-PI/2;q.rotation.z=u>0?0:PI;q.castShadow=false}
 for(const x of[-19.5,19.5,-39]){const g=grp(s,x,0,31.8);bx(g,3.2,.3,13,'#ded9cc',0,.1,0,.1);bx(g,2.7,.1,12.5,'#7fb04a',0,.24,0,.04)}
 for(const x of[-9.7,9.7,-29]){cy(s,.11,.15,8.4,'#8f98a6',x+0,4.2,31.8,16);for(const u of[-1,1]){bx(s,.12,.12,1.9,'#8f98a6',x,8.3,31.8+u*.9,.03);bx(s,.5,.14,.9,'#e9edf3',x,8.24,31.8+u*2,.05)}}
@@ -70,7 +71,7 @@ const back=(c,i,z,u=1)=>{c.position.set(i*ST,0,z);c.rotation.y=u*PI/2;s.add(c);r
 park(plain('#f2f3f5','#9aa0ac','RENTAL'),5*ST);park(suv('#2f7fd0'),-2*ST);park(suv('#f2b134',{rack:1}),2*ST);park(plain('#2a9d8f','#14584f','PLAYA'),-4*ST);park(suv('#e9edf2'),4*ST);park(plain('#8fb8c9','#4d6b78','PALMA'),3*ST);
 back(suv('#c9463a'),-1,28.2,-1);back(plain('#f0c53f','#8f711a','SOL'),1,28.2,-1);back(suv('#dfe5ee'),2,28.2,-1);back(plain('#7a5cc0','#43307a','SURF'),-3,28.2,-1);back(plain('#e9edf2','#9aa0ac','RENTAL'),0,35.4);back(suv('#3f9a6b'),-2,35.4);back(suv('#2f7fd0'),3,35.4);back(plain('#ff8a5a','#9c4a28','MAR'),-1,50.4,-1);back(suv('#f4f5f8'),1,50.4,-1);
 /* the Corolla, parked with its nose to the lighthouse, and its driver */
-const car=park(corolla({open:1}),0),H=caco();car.scale.setScalar(CK);s.add(H.root);car.wheels.forEach(w=>car.add(w));
+const car=park(corolla({open:1,two:1}),0),H=caco(),N=pana();s.add(N.root);car.scale.setScalar(CK);s.add(H.root);car.wheels.forEach(w=>car.add(w));
 /* people: everyone has something to do, nobody looks at the camera */
 const tee=(p,skin,top,shorts,shoe,o={})=>{const mk=B=>M('#fff',{map:tex(256,512,(g,w,h)=>{let y=0;for(const[f,c]of B){g.fillStyle=c;g.fillRect(0,y*h,w,(f-y)*h+1);y=f}})});const a=mk([[.42,top],[1,skin]]),l=mk(o.long?[[.86,shorts],[1,shoe]]:[[o.sh||.45,shorts],[o.sock?.66:.86,skin],[.88,'#ffffff'],[1,shoe]]);p.arms.forEach(q=>q.children[0].material=a);p.legs.forEach(q=>q.children[0].material=l);return p};
 const folk=(o,skin,shorts,shoe,q={})=>{const p=person({skin,pants:shorts,boot:shoe,bootTop:shoe,face:{},...o});tee(p,skin,o.c,shorts,shoe,q);s.add(p.root);return p};
@@ -102,7 +103,7 @@ P.board=grp(s);{const q=ball(P.board,1,'#fdf6e0',0,0,0);q.scale.set(2.7,.09,.5);
 {const g=grp(s,8.6,0,-14.5);const q=add(g,new THREE.BoxGeometry(5.4,.05,4.2),M('#fff',{map:tex(512,512,c=>{c.fillStyle='#fff6e4';c.fillRect(0,0,512,512);c.fillStyle='#e8443acc';for(let i=0;i<8;i+=2){c.globalAlpha=.75;c.fillRect(i*64,0,64,512);c.fillRect(0,i*64,512,64)}})}),0,.07,0);const k=grp(g,2.1,0,-1.2);bx(k,1.2,.75,.8,'#2f7fd0',0,.46,0,.06);bx(k,1.26,.2,.86,'#ffffff',0,.92,0,.05);const u=grp(g,-3.1,0,-1.3);cy(u,.05,.05,4.6,'#fbfaf5',0,2.3,0,10);const cn=add(u,new THREE.ConeGeometry(2.5,.95,8,1,true),M('#fff',{side:THREE.DoubleSide,map:tex(512,64,c=>{for(let i=0;i<8;i++){c.fillStyle=i%2?'#ffffff':'#ff8a2a';c.fillRect(i*64,0,64,64)}})}),0,4.4,0);u.rotation.z=.12}
 {const g=grp(s,-7.6,0,2.2);g.rotation.y=.35;bx(g,2.6,1.25,1.4,'#ffffff',0,1.05,0,.06);bx(g,2.64,.28,1.44,'#e8443a',0,1.5,0,.05);const q=add(g,new THREE.PlaneGeometry(2.2,.6),M('#fff',{map:tex(880,240,c=>{c.fillStyle='#fff';c.fillRect(0,0,880,240);c.fillStyle='#1c5f9c';c.font='140px Cap';c.textAlign='center';c.textBaseline='middle';c.fillText('PIRAGUAS',440,130)})}),0,.95,.71);q.castShadow=false;for(const x of[-.85,.85])for(const z of[-.76,.76]){const w=add(g,new THREE.TorusGeometry(.38,.07,10,28),m('#23252d'),x,.45,z);for(let i=0;i<3;i++)bx(g,.7,.035,.03,'#c9ced8',x,.45,z,.01).rotation.z=i*PI/3}['#e8443a','#ffb02e','#3fae5a','#8a4fd0','#2f9fe0'].forEach((c,i)=>{cy(g,.11,.11,.5,M(c,{roughness:.2}),-.95+i*.32,1.9,-.3,16);cy(g,.04,.06,.16,'#ffffff',-.95+i*.32,2.22,-.3,12)});bx(g,.62,.5,.55,M('#dff3ff',{roughness:.15}),.85,1.9,0,.05);cy(g,.045,.045,2.6,'#fbfaf5',0,2.9,-.5,10);add(g,new THREE.ConeGeometry(2.1,.8,10,1,true),M('#fff',{side:THREE.DoubleSide,map:tex(640,64,c=>{for(let i=0;i<10;i++){c.fillStyle=['#e8443a','#ffffff','#2f6fd0','#ffffff','#ffcf3a'][i%5];c.fillRect(i*64,0,64,64)}})}),0,4.3,-.5)}
 const kite=grp(s);{const q=add(kite,new THREE.ShapeGeometry(poly([[0,1.3],[.9,.2],[0,-1.5],[-.9,.2]])),M('#ffcf3a',{side:THREE.DoubleSide,emissive:'#7a5200',emissiveIntensity:.3}));const q2=add(kite,new THREE.ShapeGeometry(poly([[0,1.3],[.9,.2],[0,.2]])),M('#e8443a',{side:THREE.DoubleSide}),0,0,.01);const q3=add(kite,new THREE.ShapeGeometry(poly([[0,.2],[-.9,.2],[0,-1.5]])),M('#e8443a',{side:THREE.DoubleSide}),0,0,.01);kite.tail=[0,1,2,3,4].map(i=>bx(kite,.4,.12,.04,i%2?'#2f9fe0':'#e8443a',0,-1.9-i*.5,0,.02));still(kite)}
-const line=(c,r=.012)=>{const q=cy(s,r,r,1,c,0,0,0,6);q.castShadow=false;return(a,b)=>{q.position.copy(a).lerp(b,.5);q.scale.y=a.distanceTo(b);q.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize())}},kiteL=line('#fbfaf5'),leash=line('#c8362f',.025);
+const line=(c,r=.012)=>{const q=cy(s,r,r,1,c,0,0,0,6);q.castShadow=false;q.geometry=new THREE.CylinderGeometry(r,r,1,6,60);return(a,b)=>{q.position.copy(a).lerp(b,.5);q.scale.y=a.distanceTo(b);q.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize())}},kiteL=line('#fbfaf5'),leash=line('#c8362f',.025);
 const dog=grp(s);{const g=dog,c='#d9954a',w='#fff3e0';bx(g,.44,.44,.98,c,0,.64,0,.09);bx(g,.36,.1,.6,w,0,.44,.1,.04);g.hd=grp(g,0,.92,.55);bx(g.hd,.46,.44,.42,c,0,.1,.02,.09);bx(g.hd,.26,.2,.26,w,0,0,.28,.06);bx(g.hd,.12,.09,.06,'#2b2a30',0,.08,.42,.03);for(const q of[-1,1]){bx(g.hd,.055,.085,.03,'#2b2a30',q*.13,.17,.228,.012);bx(g.hd,.1,.3,.2,'#8a5230',q*.26,.1,-.02,.04).rotation.z=q*.18}bx(g,.48,.09,.14,'#e8443a',0,.78,.42,.03);g.tl=grp(g,0,.8,-.46);bx(g.tl,.12,.42,.12,c,0,.18,-.08,.05).rotation.x=-.4;g.lg=[[-1,1],[1,1],[-1,-1],[1,-1]].map(([a,b])=>{const q=grp(g,a*.14,.46,b*.35);bx(q,.14,.46,.15,c,0,-.21,0,.04);bx(q,.15,.1,.18,w,0,-.41,.02,.03);return q})}
 const birds=[0,1,2,3].map(i=>{const g=grp(s);bx(g,.35,.3,1.3,'#8b8378',0,0,0,.12);bx(g,.16,.16,.8,'#e9c46a',0,.05,.95,.05);g.w=[-1,1].map(u=>{const q=grp(g,u*.12,.08,0);bx(q,1.7,.07,.55,i%2?'#a39a8c':'#8b8378',u*.85,0,0,.03);return q});return still(g)});
 /* poses at time t */
@@ -125,20 +126,26 @@ export function world(t){
  walk(P.photo,-2.4,-33,.05,1.25,t,2);P.photo.head.rotation.set(-.1,-.8+.3*Math.sin(t*.9),0);walk(P.old,2.5,.4,PI,1.0,t,.8);P.old.root.visible=P.girl.root.visible=t>=CUT;P.old.head.rotation.y=-.35+.2*Math.sin(t*1.1);
  walk(P.s1,12.6,-9.2,-PI/2,1.35,t,0);arm(P.s1,1,.05,.22);walk(P.s2,14.7,-8.4,-PI/2,1.35,t,1.4);arm(P.s2,1,.05,.22);P.s2.head.rotation.y=.15;
  walk(P.p1,-8.6,22.2,PI/2,1.3,t,0);arm(P.p1,0,0,.12);walk(P.p2,-10.8,23.1,PI/2,1.3,t,1);walk(P.p3,-9.6,24,PI/2,1.3,t,2);P.p2.head.rotation.y=.3;
- H.b.rotation.set(0,0,0);act(t);car.flag.rotation.x=Math.sin(t*2.3)*.14;
+ H.b.rotation.set(0,0,0);act(t);actN(t);car.flag.rotation.x=Math.sin(t*2.3)*.14;
  birds.forEach((g,i)=>{g.position.set(-34+t*4.6+i*-3.4,31+i*1.1+Math.sin(t+i)*.4,-62-i*3);g.rotation.y=PI/2;g.w.forEach((w,k)=>w.rotation.z=(k?1:-1)*(.12+Math.sin(t*3.4-i*.7)*.3))})}
 /* the main character: out of the car, door shut, a few steps, hands up, hands down; then seen from behind */
 const SY=[[.12,.25],[.29,.4],[.44,.57],[.63,.85],[.9,1.32],[2.32,2.5],[2.54,2.7],[2.75,2.95],[3.0,3.3],[3.34,3.72],[3.76,3.95]]; // mouth: to be fitted to the voice
 const key4=(t,L)=>{if(t<=L[0][0])return L[0].slice(1);for(let i=1;i<L.length;i++)if(t<L[i][0]){const u=ss(L[i-1][0],L[i][0],t);return L[i].slice(1).map((v,j)=>lerp(L[i-1][j+1],v,u))}return L[L.length-1].slice(1)};
 //          t    x     y     z      turn  sit  bend  size
 const OUT=[[0,-.72,.17,13.7,PI*1.1,1,.08,.74],[.3,-1.0,.16,13.55,PI*1.42,1,.3,.74],[.56,-1.95,-.02,13.65,PI*1.46,.55,.42,.80],[.82,-3.05,0,13.92,PI*1.2,0,.08,.90],[1.05,-3.76,0,13.3,PI*.6,0,.02,.92],[1.2,-3.72,0,13.28,PI*.56,0,.12,.92],[1.32,-3.72,0,13.25,PI*.6,0,.04,.92],[1.54,-3.82,0,12.95,PI*.98,0,0,.92],[2.2,-3.9,0,12.4,PI,0,0,.92]];
-function act(t){const[x,y,z,a,q,bend,k]=key4(t,OUT);H.root.position.set(x,y,z);H.root.rotation.y=a;H.root.scale.setScalar(k);car.door.rotation.y=-1.36*ss(-.14,.22,t)*(1-clamp((t-1.0)/.28)**1.7);
+function getOut(p,door,t,u){const[x,y,z,a,q,bend,k]=key4(t,OUT),I=u>0?0:1,J=1-I;p.root.position.set(u*x,y,z);p.root.rotation.y=u>0?a:-a;p.root.scale.setScalar(k);door.rotation.y=-1.36*ss(-.14,.22,t)*(1-clamp((t-1.0)/.28)**1.7);
  // legs: sitting -> steps
- const go=ss(.72,.82,t)*(1-ss(1.0,1.08,t))+.6*ss(1.3,1.38,t)*(1-ss(1.46,1.56,t)),push=ss(.92,1.04,t)*(1-ss(1.27,1.4,t)),ph=(t-.9)*9.6,w=Math.sin(ph)*go;H.legs[0].rotation.set(-1.5*q+w*.55,0,-.05);H.legs[1].rotation.set(-1.5*q-w*.55,0,.05);if(q<.01)H.root.position.y=-.1*k*w*w;
+ const go=ss(.72,.82,t)*(1-ss(1.0,1.08,t))+.6*ss(1.3,1.38,t)*(1-ss(1.46,1.56,t)),push=ss(.92,1.04,t)*(1-ss(1.27,1.4,t)),w=Math.sin((t-.9)*9.6)*go;p.legs[0].rotation.set(-1.5*q+w*.55,0,-.05);p.legs[1].rotation.set(-1.5*q-w*.55,0,.05);if(q<.01)p.root.position.y=-.1*k*w*w;
+ p.tor.rotation.set(bend,0,0);p.arms[I].rotation.set(-.5*q-w*.45,0,I?.07:-.07);p.arms[J].rotation.set(-.5*q+w*.45-(.95+.55*ss(1.0,1.18,t))*push,0,J?.07:-.07);p.head.rotation.set(-bend*.6,u*(t<CUT?(PI*.97-a)*ss(.35,.95,t):0),0);return[q,bend]}
+// the friend: out by the other door; then he comes round the front of the car to see it too
+function actN(t){N.b.rotation.set(0,0,0);N.head.position.z=0;const tt=t-.07;getOut(N,car.door2,t<CUT?tt:9,-1);
+ if(t<CUT){const j=ss(1.4,1.5,t);N.head.rotation.x-=.15*j;N.tor.rotation.x-=.08*j;N.setFace({eye:'blink',mouth:t>1.38?'o':'x'})}
+ else{const u=clamp((t-CUT)/1.75),e=1-Math.pow(1-u,1.6),x=lerp(3.1,-1.15,e),st=1-ss(.8,1,u),w=Math.sin(u*15)*st,tu=ss(.72,1,u);N.root.position.set(x,-.09*w*w,8.05);N.root.rotation.y=lerp(-PI/2,-PI,tu);N.legs[0].rotation.set(w*.55,0,-.05);N.legs[1].rotation.set(-w*.55,0,.05);const hd=ss(4.0,4.3,t);N.arms[0].rotation.set(-w*.5,0,-.07-.1*hd);N.arms[1].rotation.set(w*.5,0,.07+.1*hd);N.head.rotation.set(-.03,-.55*(1-tu)+.3*Math.sin((t-4)*2.4)*ss(4,4.4,t),0);N.setFace({eye:'blink',mouth:'o'})}}
+function act(t){const[q,bend]=getOut(H,car.door,t,1),w=0;
  const talk=SY.find(([a,b])=>t>=a&&t<b),up=ss(2.3,2.52,t)*(1-ss(3.66,3.94,t)),no=ss(2.45,2.7,t)*(1-ss(3.7,3.95,t)),sag=ss(3.7,3.98,t)*(1-ss(4.15,4.4,t));
  H.tor.rotation.set(bend-.07*up+.07*sag,0,0);
- H.arms[0].rotation.set(-.5*q-w*.45-.25*up,0,-.07-2.25*up+.10*Math.sin((t-2.6)*11)*up);H.arms[1].rotation.set(-.5*q+w*.45-.25*up-(.95+.55*ss(1.0,1.18,t))*push,0,.07+2.25*up-.10*Math.sin((t-2.6)*11)*up);
- H.b.position.y=-.03*sag;H.head.rotation.set(-bend*.6-.10*up+(talk?-.03:0)+.16*sag,.30*Math.sin((t-2.6)*5.4)*no+(t<CUT?(PI*.97-a)*ss(.35,.95,t):0),.05*Math.sin((t-2.6)*5.4)*no);
+ H.arms[0].rotation.x-=.25*up;H.arms[0].rotation.z-=2.25*up-.10*Math.sin((t-2.6)*11)*up;H.arms[1].rotation.x-=.25*up;H.arms[1].rotation.z+=2.25*up-.10*Math.sin((t-2.6)*11)*up;
+ H.b.position.y=-.03*sag;H.head.rotation.set(-bend*.6-.10*up+(talk?-.03:0)+.16*sag,.30*Math.sin((t-2.6)*5.4)*no+(t<CUT?H.head.rotation.y:0),.05*Math.sin((t-2.6)*5.4)*no);
  if(t<CUT){const j=ss(1.36,1.45,t);H.head.rotation.x-=.17*j;H.tor.rotation.x-=.10*j;H.root.position.y+=.09*Math.sin(PI*clamp((t-1.35)/.15));H.arms[0].rotation.z-=.42*j;H.arms[1].rotation.z+=.42*j} // he sees them: a start
  if(t>4.1){const pt=ss(4.2,4.55,t);H.arms[0].rotation.x-=1.5*pt-.05*Math.sin(t*9)*pt;H.arms[0].rotation.z-=.1*pt;H.head.rotation.y+=-.3*pt}
  H.setFace({eye:'blink',mouth:talk?(SY.indexOf(talk)%2?'x':'o'):t>1.36?'o':'x'})}
@@ -146,7 +153,7 @@ function act(t){const[x,y,z,a,q,bend,k]=key4(t,OUT);H.root.position.set(x,y,z);H
 const capT={},capt=x=>capT[x]||(capT[x]=tex(1080,300,g=>{g.font='128px Cap';const z=Math.min(128,128*960/g.measureText(x).width);g.font=z+'px Cap';g.textAlign='center';g.lineJoin='round';g.fillStyle=g.strokeStyle='#000';g.lineWidth=34;g.strokeText(x,540,196);g.lineWidth=24;g.strokeText(x,540,186);g.fillStyle='#e4ff1f';g.fillText(x,540,186)})),os=new THREE.Scene(),oq=new THREE.Mesh(new THREE.PlaneGeometry(2,2*300/1920),new THREE.MeshBasicMaterial({transparent:true,depthTest:false})),oc=new THREE.OrthographicCamera(-1,1,1,-1,-1,1);os.add(oq);
 export const WORDS=[[.12,.61,'EN ESTE'],[.61,1.6,'PUEBLO'],[2.3,2.95,'VETE PAL'],[2.95,4.1,'CARAJO...'],[4.35,4.85,'AQUÍ HAY'],[4.85,5.55,"MÁ' GRINGO"],[5.55,6.95,'QUE BORICUA']];
 const view=(p,l,f)=>{cam.fov=f;cam.near=.12;cam.far=900;cam.aspect=1080/1920;cam.position.set(...p);cam.lookAt(...l);cam.updateProjectionMatrix();rd.autoClear=true;rd.render(s,cam)};
-const K1=[[.6,3.5,-5.6],[-1.5,1.35,13],42],K2=[[-1.0,3.1,-3.8],[-1.7,1.5,13],40];
+const K1=[[.5,3.7,-7.2],[0,1.1,13],47],K2=[[-.4,3.4,-5.9],[-.1,1.25,13],46.5];
 // film time -> scene time: shot 1 is scene 0-1.6 s (he talks from .12 s), shot 2 follows at once from scene 2.3 s (film: cut at 1.6 s, end at 6.7 s)
 window.renderAt=T=>{const t=tl(T);world(t);
  if(t<CUT){key.position.set(-20,44,-34);key.target.position.set(0,0,12);const u=ease.io(clamp((t-.15)/1.4)),c=Math.max(0,t-2.25),L=(a,b)=>a.map((v,i)=>lerp(v,b[i],u));const p=L(K1[0],K2[0]);p[2]+=c*.25;const q=L(K1[1],K2[1]);q[0]+=9*Math.max(0,(t-1.48)/.12)**2;view(p,q,lerp(K1[2],K2[2],u))}
@@ -155,5 +162,5 @@ window.renderAt=T=>{const t=tl(T);world(t);
  for(const[a,b,x]of WORDS)if(t>=a&&t<b){oq.material.map=capt(x);oq.material.needsUpdate=true;const k=clamp((t-a)/.1);oq.scale.setScalar(.85+.15*ease.out(k));oq.position.y=1-2*.80;rd.autoClear=false;rd.render(os,oc);rd.autoClear=true}};
 /* close looks for checking: the groups one by one */
 window.pic=i=>{const t=[.3,.55,.75,.95,1.1,1.22,1.34,1.6][i];world(t);key.position.set(-20,44,-34);key.target.position.set(0,0,12);const L=[[-5.6,3.2,6.4],[-2.9,1.3,13],46];view(...L)};
-export {P,H,key,view,capt,os,oq,oc,folk,sunhat,long,full,bx,cy,ball,grp,walk,put,arm,car,dog,m,mm,visor,fanny};
+export {P,H,N,key,view,capt,os,oq,oc,folk,sunhat,long,full,bx,cy,ball,grp,walk,put,arm,car,dog,m,mm,visor,fanny};
 window.ready=!window.__more;
