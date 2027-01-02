@@ -7,8 +7,7 @@ import {messy} from './cast.js';
 import {scene as s,world,P,H,N,key,MIDL,capt,os,oq,oc,folk,bx,cy,ball,grp,put,arm,m,bushes} from './faro.js';
 import {G,B,ph,pose,view,say} from './numero.js';
 import {F,bag,S0} from './gringuita.js';
-const rd=window.__rd,PI=Math.PI,W0=11.3;export const S5=6,END=11.967,PUM=11.4; // he is left hanging for half a second after "Rincon", then the hit, and it ends
-
+const rd=window.__rd,PI=Math.PI,W0=11.3;export const S5=6,END=11.467; // half a second after she has said "Rincon"
 /* the place: sand, a deck, the bar with a straw roof, stools, lights, a sign, coolers */
 const sandT=tex(1024,1024,(g,w,h)=>{g.fillStyle='#ecd6a2';g.fillRect(0,0,w,h);const r=rng(4);for(let i=0;i<9000;i++){g.fillStyle=['#e3ca92','#f4e2b6','#d9bf87'][i%3];g.globalAlpha=.6;g.fillRect(r()*w,r()*h,3,3)}g.globalAlpha=.25;for(let i=0;i<70;i++){g.strokeStyle='#c9ab70';g.lineWidth=5;g.beginPath();const x=r()*w,y=r()*h;g.moveTo(x,y);g.quadraticCurveTo(x+50,y-14,x+100,y);g.stroke()}});
 {const q=add(s,new THREE.CircleGeometry(1,72),M('#fff',{map:sandT}),18.5,.055,-45.5);q.scale.set(13,10.6,1);q.rotation.x=-PI/2;q.castShadow=false}
@@ -36,7 +35,7 @@ const T=folk({c:'#ff8a2a',c2:'#ffe08a',d:'#c4601a',kind:'sun',hair:messy,hc:'#24
 const cup=(p,c)=>{const g=grp(p);cy(g,.11,.085,.34,M(c,{roughness:.2}),0,.17,0,20);const k=cy(g,.015,.015,.36,'#fff',.04,.42,0,8);k.rotation.z=-.22;const o=cy(g,.09,.09,.03,'#ffb02e',-.1,.34,0,18);o.rotation.x=PI/2;return g};
 const jug0=cup(s,'#ff9a2e');jug0.position.set(20.85,1.34,-50.95);const jug=cup(F.arms[0],'#ff9a2e');jug.position.set(0,-.98,.14);jug.rotation.x=PI/2;const c1=cup(P.dad.arms[0],'#7fd6a0'),c2=cup(P.p2.arms[0],'#ff5a7a');for(const c of[c1,c2]){c.position.set(0,-.98,.14);c.rotation.x=PI/2}
 export const WORDS=[[.1,.8,'QUÉ ESTÚPIDO'],[.8,1.36,'QUEDASTE'],[1.42,2.3,'JAJAJA'],[2.38,3.2,'HÁBLALE TÚ A ESA,'],[3.24,3.8,'A VER SI TIENES'],[3.8,4.45,'COJONES'],[4.55,5.08,'DALE, VA,'],[5.08,5.85,'YO VOY AHORA'],
- [6.1,6.75,'HELLO, MAMI...'],[6.75,7.6,'YOU... VERY BEAUTIFUL...'],[7.62,8.3,'ME LIKE YOU'],[8.45,8.85,'NENE,'],[8.85,9.4,'PERO ¿TÚ ME VES'],[9.4,10.1,'CON CARA DE GRINGA?'],[10.2,10.5,'YO SOY DE']];
+ [6.1,6.75,'HELLO, MAMI...'],[6.75,7.6,'YOU... VERY BEAUTIFUL...'],[7.62,8.3,'ME LIKE YOU'],[8.45,8.85,'NENE,'],[8.85,9.4,'PERO ¿TÚ ME VES'],[9.4,10.1,'CON CARA DE GRINGA?'],[10.2,11.5,'YO SOY DE RINCÓN']];
 const NS=[[.12,.42],[.45,.78],[.83,1.3],[4.57,5.0],[5.1,5.75],[6.12,6.65],[6.78,7.5],[7.64,8.2],[12.5,12.6]],HS=[[2.4,3.1],[3.26,3.75],[3.82,4.35]],FS=[[8.47,8.8],[8.87,9.35],[9.42,10.05],[10.22,10.85]];
 const K=.92,mo=(q,rest)=>q===1?'o':q===2?'x':rest;
 const step=(p,x,z,a,d,i,st=1)=>{const w=Math.sin(d*PI/(.98*K)+i)*st;put(p,x,z,a,-.1*w*w*K);p.legs[0].rotation.x=w*.5;p.legs[1].rotation.x=-w*.5;p.arms[0].rotation.x=-w*.4;p.arms[1].rotation.x=w*.4;p.b.rotation.z=.014*Math.cos(d*3.5+i)*st};
@@ -78,12 +77,9 @@ function shot(t){act(t);{const q=t>=4.5&&t<S5||t>=8.35&&t<12.5;bushes[3].visible
  else if(t<4.5){sun(0);const u=(t-2.3)/2.2;view([8.5+.2*u,1.7,-34.4-.4*u],[14.0,1.9,-44.7],52)}
  else if(t<S5){sun(1);const u=(t-4.5)/1.5;view([23.4-.2*u,2.7,-54.3],[17.95,1.95,-47.3],59,.5,0)}
  else if(t<8.35){sun(0);const u=(t-6)/2.35;view([23.0-.4*u,1.55,-41.6-.3*u],[19.5,1.75,-49.6],51)}
- else if(t<12.5){sun(1);const u=ss(8.35,11.4,t);const h=t-PUM,q=h>=0?.10*Math.exp(-h*8):0,z=h>=0?2.5*ease.out(clamp(h/.12)):0;view([19.9-.5*u+q*Math.sin(h*90),2.75+q*Math.cos(h*75),-56.5+.3*u],[19.47+q*Math.sin(h*90),1.9+q*Math.cos(h*75),-49.2],62-z,.5,0)}
+ else if(t<12.5){sun(1);const u=ss(8.35,11.4,t);view([19.9-.5*u,2.75,-56.5+.3*u],[19.47,1.9,-49.2],62,.5,0)}
  else{sun(0);const u=(t-12.5)/1.75;view([11.3-.3*u,1.35,-35.8+.3*u],[15.1,1.85,-45.2],54)}}
 window.renderAt=t=>{shot(t);for(const[a,b,x]of WORDS)if(t>=a&&t<b){oq.material.map=capt(x);oq.material.needsUpdate=true;oq.scale.setScalar(.85+.15*ease.out(clamp((t-a)/.1)));oq.position.y=1-2*.80;rd.autoClear=false;rd.render(os,oc);rd.autoClear=true}};
-/* the last word: big when she says it, then over the whole width with the hit */
-const big=tex(2160,760,g=>{g.font='500px Cap';const z=500*1960/g.measureText('RINCÓN').width;g.font=z+'px Cap';g.textAlign='center';g.lineJoin='round';g.fillStyle=g.strokeStyle='#000';g.lineWidth=84;g.strokeText('RINCÓN',1080,606);g.lineWidth=62;g.strokeText('RINCÓN',1080,580);g.fillStyle='#e4ff1f';g.fillText('RINCÓN',1080,580)}),bq=new THREE.Mesh(new THREE.PlaneGeometry(2,2*760/1920),new THREE.MeshBasicMaterial({map:big,transparent:true,depthTest:false})),bs=new THREE.Scene(),fl=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({color:'#fff',transparent:true,depthTest:false}));bs.add(fl,bq);fl.renderOrder=0;bq.renderOrder=1;
-const plain=window.renderAt;window.renderAt=t=>{plain(t);if(t<10.5||t>12.5)return;const h=t-PUM,hit=h>=0;fl.visible=hit&&h<.12;fl.material.opacity=.75*(1-h/.12);const k=hit?1+.55*Math.exp(-h*22)-.04*Math.exp(-h*9):.56*(.8+.2*ease.out(clamp((t-10.5)/.1))),q=hit?.03*Math.exp(-h*9):0;bq.scale.setScalar(k);bq.position.set(q*Math.sin(h*95),1-2*(hit?.755:.79)+q*Math.cos(h*80),0);rd.autoClear=false;rd.render(bs,oc);rd.autoClear=true};
 /* looks at the place for checking */
 window.pic=i=>{act(1);sun(i===2);bushes[3].visible=bushes[4].visible=i===2;view(...[[[14,3,-33],[21,2,-51],50],[[30,3.2,-40],[21,2,-51],50],[[16,2.5,-60],[21,2,-50],60]][i],1.2,0)};
 window.ready=true;
