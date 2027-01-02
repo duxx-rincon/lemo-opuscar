@@ -23,9 +23,9 @@ def scene(n):
         put(nrm(band(nz(),300,3200))*np.exp(-((t-2.35)/.07)**2)*.13)
         f=np.where(t<4.9,196,147);ph=np.cumsum(f*(1+.012*np.sin(2*np.pi*6*t))/SR)*2*np.pi # the freeze: two low notes going down
         e=(t>=4.6)*np.exp(-np.maximum(t-4.6,0)*6)+(t>=4.9)*np.exp(-np.maximum(t-4.9,0)*4)
-        put((np.sin(ph)+.35*np.sin(2*ph)+.15*np.sin(3*ph))*np.clip(e,0,1)*.16)
+        put((np.sin(ph)+.35*np.sin(2*ph)+.15*np.sin(3*ph))*np.clip(e,0,1)*.16*g['AMB'])
         for k in range(4):sand(5.4+k*.42,.05,.10)
-    x=np.stack([g['L'],g['R']],1);x*=np.minimum(1,t/.02)[:,None]*np.minimum(1,(dur-t)/(.03 if n==4 else .25))[:,None];x=np.tanh(x*1.6);x*=.5/np.abs(x).max()
+    x=np.stack([g['L'],g['R']],1);x*=np.minimum(1,t/.02)[:,None]*np.minimum(1,(dur-t)/(.03 if n==4 else .25))[:,None];x=np.tanh(x*1.6);x*=.55
     w=g['wave'].open(f'out/pr/scene{n}.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype('<i2').tobytes())
     print(n,len(x)/SR,[round(float(np.sqrt((x[i*SR:(i+1)*SR]**2).mean())),3) for i in range(int(dur))])
 scene(4);scene(5)

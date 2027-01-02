@@ -14,6 +14,6 @@ for a,h in((4.33,1209),(4.87,1336),(5.45,1209)):dt(a,(852,h),.05);hit(a,900,5000
 put(nrm(band(nz(),300,3200))*np.exp(-((t-5.92)/.075)**2)*.20)
 hit(9.25,500,2600,28,.05);hit(10.35,300,2400,40,.05)
 hit(11.15,1500,8000,150,.34);hit(11.15,250,900,70,.16);hit(11.23,1800,9000,130,.26)   # shutter
-x=np.stack([L,R],1);x*=np.minimum(1,t/.01)[:,None]*np.minimum(1,(D-t)/.05)[:,None];x=np.tanh(x*1.6);x*=.5/np.abs(x).max()
+x=np.stack([L,R],1);x*=np.minimum(1,t/.01)[:,None]*np.minimum(1,(D-t)/.05)[:,None];x=np.tanh(x*1.6);x*=.55
 w=wave.open('out/pr/scene2.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype('<i2').tobytes())
 for a,b in((0,4),(4.3,5.6),(5.8,6.1),(11.1,11.3)):print(a,b,'rms',round(float(np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())),3))
