@@ -34,9 +34,9 @@ s.traverse(o=>{if(o.isInstancedMesh&&o.count===2600){const A=new THREE.Matrix4()
 const T=folk({c:'#ff8a2a',c2:'#ffe08a',d:'#c4601a',kind:'sun',hair:messy,hc:'#241a1c',k:1.02},'#b07a50','#2f4a6b','#3a2a22',{long:1});{bx(T.tor,.84,.7,.03,'#fff6e4',0,.33,.262,.01)}
 const cup=(p,c)=>{const g=grp(p);cy(g,.11,.085,.34,M(c,{roughness:.2}),0,.17,0,20);const k=cy(g,.015,.015,.36,'#fff',.04,.42,0,8);k.rotation.z=-.22;const o=cy(g,.09,.09,.03,'#ffb02e',-.1,.34,0,18);o.rotation.x=PI/2;return g};
 const jug0=cup(s,'#ff9a2e');jug0.position.set(20.85,1.34,-50.95);const jug=cup(F.arms[0],'#ff9a2e');jug.position.set(0,-.98,.14);jug.rotation.x=PI/2;const c1=cup(P.dad.arms[0],'#7fd6a0'),c2=cup(P.p2.arms[0],'#ff5a7a');for(const c of[c1,c2]){c.position.set(0,-.98,.14);c.rotation.x=PI/2}
-export const WORDS=[[.1,.55,'DIABLO,'],[.55,1.1,'QUÉ ESTÚPIDO'],[1.1,1.62,'QUEDASTE'],[1.68,2.3,'JAJAJA'],[2.38,3.2,'HÁBLALE TÚ A ESA,'],[3.24,3.8,'A VER SI TIENES'],[3.8,4.45,'COJONES'],[4.55,5.08,'DALE, VA,'],[5.08,5.85,'YO VOY AHORA'],
+export const WORDS=[[.1,.8,'QUÉ ESTÚPIDO'],[.8,1.36,'QUEDASTE'],[1.42,2.3,'JAJAJA'],[2.38,3.2,'HÁBLALE TÚ A ESA,'],[3.24,3.8,'A VER SI TIENES'],[3.8,4.45,'COJONES'],[4.55,5.08,'DALE, VA,'],[5.08,5.85,'YO VOY AHORA'],
  [6.1,6.75,'HELLO, MAMI...'],[6.75,7.6,'YOU... VERY BEAUTIFUL...'],[7.62,8.3,'ME LIKE YOU'],[8.45,8.85,'NENE,'],[8.85,9.4,'PERO ¿TÚ ME VES'],[9.4,10.1,'CON CARA DE GRINGA?'],[10.2,10.95,'YO SOY DE RINCÓN'],[11.35,12.0,'DIABLO, MANÍN...'],[12.0,12.42,'YO NO VUELVO'],[12.42,12.97,'A RINCÓN']];
-const NS=[[.12,.5],[.57,1.05],[1.12,1.55],[4.57,5.0],[5.1,5.75],[6.12,6.65],[6.78,7.5],[7.64,8.2],[11.38,11.9],[12.02,12.38],[12.44,12.9]],HS=[[2.4,3.1],[3.26,3.75],[3.82,4.35]],FS=[[8.47,8.8],[8.87,9.35],[9.42,10.05],[10.22,10.85]];
+const NS=[[.12,.42],[.45,.78],[.83,1.3],[4.57,5.0],[5.1,5.75],[6.12,6.65],[6.78,7.5],[7.64,8.2],[11.38,11.9],[12.02,12.38],[12.44,12.9]],HS=[[2.4,3.1],[3.26,3.75],[3.82,4.35]],FS=[[8.47,8.8],[8.87,9.35],[9.42,10.05],[10.22,10.85]];
 const K=.92,mo=(q,rest)=>q===1?'o':q===2?'x':rest;
 const step=(p,x,z,a,d,i,st=1)=>{const w=Math.sin(d*PI/(.98*K)+i)*st;put(p,x,z,a,-.1*w*w*K);p.legs[0].rotation.x=w*.5;p.legs[1].rotation.x=-w*.5;p.arms[0].rotation.x=-w*.4;p.arms[1].rotation.x=w*.4;p.b.rotation.z=.014*Math.cos(d*3.5+i)*st};
 // laughing: bent, shaking, hands on the belly
@@ -55,8 +55,8 @@ function act(t){world(W0+t%S5*.9);for(const p of[H,N,F,T]){pose(p);p.head.positi
   if(t>6.2&&t<8.3)F.head.rotation.y=.45*ss(6.9,7.3,t); // she hears him
   if(tu>0&&bk<1){const a=ss(8.85,9.1,t)*(1-ss(10.0,10.2,t)),y=ss(10.15,10.35,t);F.arms[1].rotation.set(-1.9*a-.5*y,0,.25*a-.55*y);F.head.rotation.set(.10*ss(8.5,8.7,t)-.14*ss(8.75,9,t)+(fs===1?-.03:0),0,.12*a-.06*y)}
   fe=fs?mo(fs):t>8.3?'flat':'smile';F.setFace({eye:t>8.3&&t<11.3?(t>8.75?'angry':'open'):'open',mouth:fe})}
- if(t<2.3){const d=1.5*t,x=AX-1.5*2.3-.4+d;step(H,x,-45.3,PI/2,d,.3);step(N,x+.1,-43.2,PI/2,d,1.7);const l=ss(1.5,1.72,t);laugh(N,t,l,.22);N.head.rotation.y+=.55*ss(.1,.35,t);N.arms[1].rotation.x=lerp(N.arms[1].rotation.x,-1.35+.12*Math.sin(t*14),ss(.3,.5,t)*(1-l));N.arms[1].rotation.z=lerp(N.arms[1].rotation.z,.1,1-l);
-  H.head.rotation.set(.06,-.15-.45*ss(.7,1.0,t),.06*Math.sin(t*9)*(1-l));H.b.rotation.z+=.02*Math.sin(t*22)*l;ne=ns?mo(ns):'smile';he=t<1.55?'x':'smile';if(t>1.5)ne='smile'}
+ if(t<2.3){const d=1.5*t,x=AX-1.5*2.3-.4+d;step(H,x,-45.3,PI/2,d,.3);step(N,x+.1,-43.2,PI/2,d,1.7);const l=ss(1.26,1.5,t);laugh(N,t,l,.22);N.head.rotation.y+=.55*ss(.1,.35,t);N.arms[1].rotation.x=lerp(N.arms[1].rotation.x,-1.35+.12*Math.sin(t*14),ss(.3,.5,t)*(1-l));N.arms[1].rotation.z=lerp(N.arms[1].rotation.z,.1,1-l);
+  H.head.rotation.set(.06,-.15-.45*ss(.7,1.0,t),.06*Math.sin(t*9)*(1-l));H.b.rotation.z+=.02*Math.sin(t*22)*l;ne=ns?mo(ns):'smile';he=t<1.4?'x':'smile';if(t>1.32)ne='smile'}
  else if(t<4.5){const a=ss(2.3,2.6,t),pt=ss(2.5,2.78,t),c=ss(3.75,3.9,t)*(1-ss(4.35,4.5,t));put(H,13.95,-43.7,lerp(1.1,.2,a));put(N,11.8,-44.9,lerp(1.4,.55,a));
   H.arms[1].rotation.set(-.25*pt,0,.07+1.42*pt+.05*Math.sin(t*16)*pt);H.head.rotation.set(-.04-.06*c+(hs?-.03:0),.75*ss(2.55,2.8,t)*(1-ss(3.15,3.35,t))-.85*ss(3.15,3.35,t)-.5*(1-ss(2.45,2.6,t)),0);H.arms[0].rotation.set(-.9*ss(3.2,3.5,t)-.25*c*Math.sin(t*12),0,-.07);he=hs?mo(hs):'smile';
   H.arms[1].rotation.set(-.35*pt,0,.07+1.45*pt+.05*Math.sin(t*16)*pt);H.head.rotation.set(-.04-.06*c+(hs?-.03:0),.75*ss(2.55,2.8,t)*(1-ss(3.2,3.4,t))-.35*ss(3.2,3.4,t),0);H.arms[0].rotation.set(-.9*ss(3.2,3.5,t)-.25*c*Math.sin(t*12),0,-.07);he=hs?mo(hs):'smile';
