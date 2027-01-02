@@ -7,7 +7,8 @@ import {messy} from './cast.js';
 import {scene as s,world,P,H,N,key,MIDL,capt,os,oq,oc,folk,bx,cy,ball,grp,put,arm,m,bushes} from './faro.js';
 import {G,B,ph,pose,view,say} from './numero.js';
 import {F,bag,S0} from './gringuita.js';
-const rd=window.__rd,PI=Math.PI,W0=11.3;export const S5=6,END=13;
+const rd=window.__rd,PI=Math.PI,W0=11.3;export const S5=6,END=11.967,PUM=11.4; // he is left hanging for half a second after "Rincon", then the hit, and it ends
+
 /* the place: sand, a deck, the bar with a straw roof, stools, lights, a sign, coolers */
 const sandT=tex(1024,1024,(g,w,h)=>{g.fillStyle='#ecd6a2';g.fillRect(0,0,w,h);const r=rng(4);for(let i=0;i<9000;i++){g.fillStyle=['#e3ca92','#f4e2b6','#d9bf87'][i%3];g.globalAlpha=.6;g.fillRect(r()*w,r()*h,3,3)}g.globalAlpha=.25;for(let i=0;i<70;i++){g.strokeStyle='#c9ab70';g.lineWidth=5;g.beginPath();const x=r()*w,y=r()*h;g.moveTo(x,y);g.quadraticCurveTo(x+50,y-14,x+100,y);g.stroke()}});
 {const q=add(s,new THREE.CircleGeometry(1,72),M('#fff',{map:sandT}),18.5,.055,-45.5);q.scale.set(13,10.6,1);q.rotation.x=-PI/2;q.castShadow=false}
@@ -35,8 +36,8 @@ const T=folk({c:'#ff8a2a',c2:'#ffe08a',d:'#c4601a',kind:'sun',hair:messy,hc:'#24
 const cup=(p,c)=>{const g=grp(p);cy(g,.11,.085,.34,M(c,{roughness:.2}),0,.17,0,20);const k=cy(g,.015,.015,.36,'#fff',.04,.42,0,8);k.rotation.z=-.22;const o=cy(g,.09,.09,.03,'#ffb02e',-.1,.34,0,18);o.rotation.x=PI/2;return g};
 const jug0=cup(s,'#ff9a2e');jug0.position.set(20.85,1.34,-50.95);const jug=cup(F.arms[0],'#ff9a2e');jug.position.set(0,-.98,.14);jug.rotation.x=PI/2;const c1=cup(P.dad.arms[0],'#7fd6a0'),c2=cup(P.p2.arms[0],'#ff5a7a');for(const c of[c1,c2]){c.position.set(0,-.98,.14);c.rotation.x=PI/2}
 export const WORDS=[[.1,.8,'QUÉ ESTÚPIDO'],[.8,1.36,'QUEDASTE'],[1.42,2.3,'JAJAJA'],[2.38,3.2,'HÁBLALE TÚ A ESA,'],[3.24,3.8,'A VER SI TIENES'],[3.8,4.45,'COJONES'],[4.55,5.08,'DALE, VA,'],[5.08,5.85,'YO VOY AHORA'],
- [6.1,6.75,'HELLO, MAMI...'],[6.75,7.6,'YOU... VERY BEAUTIFUL...'],[7.62,8.3,'ME LIKE YOU'],[8.45,8.85,'NENE,'],[8.85,9.4,'PERO ¿TÚ ME VES'],[9.4,10.1,'CON CARA DE GRINGA?'],[10.2,10.95,'YO SOY DE RINCÓN'],[11.35,12.0,'DIABLO, MANÍN...'],[12.0,12.42,'YO NO VUELVO'],[12.42,12.97,'A RINCÓN']];
-const NS=[[.12,.42],[.45,.78],[.83,1.3],[4.57,5.0],[5.1,5.75],[6.12,6.65],[6.78,7.5],[7.64,8.2],[11.38,11.9],[12.02,12.38],[12.44,12.9]],HS=[[2.4,3.1],[3.26,3.75],[3.82,4.35]],FS=[[8.47,8.8],[8.87,9.35],[9.42,10.05],[10.22,10.85]];
+ [6.1,6.75,'HELLO, MAMI...'],[6.75,7.6,'YOU... VERY BEAUTIFUL...'],[7.62,8.3,'ME LIKE YOU'],[8.45,8.85,'NENE,'],[8.85,9.4,'PERO ¿TÚ ME VES'],[9.4,10.1,'CON CARA DE GRINGA?'],[10.2,10.5,'YO SOY DE']];
+const NS=[[.12,.42],[.45,.78],[.83,1.3],[4.57,5.0],[5.1,5.75],[6.12,6.65],[6.78,7.5],[7.64,8.2],[12.5,12.6]],HS=[[2.4,3.1],[3.26,3.75],[3.82,4.35]],FS=[[8.47,8.8],[8.87,9.35],[9.42,10.05],[10.22,10.85]];
 const K=.92,mo=(q,rest)=>q===1?'o':q===2?'x':rest;
 const step=(p,x,z,a,d,i,st=1)=>{const w=Math.sin(d*PI/(.98*K)+i)*st;put(p,x,z,a,-.1*w*w*K);p.legs[0].rotation.x=w*.5;p.legs[1].rotation.x=-w*.5;p.arms[0].rotation.x=-w*.4;p.arms[1].rotation.x=w*.4;p.b.rotation.z=.014*Math.cos(d*3.5+i)*st};
 // laughing: bent, shaking, hands on the belly
@@ -51,10 +52,10 @@ function act(t){world(W0+t%S5*.9);for(const p of[H,N,F,T]){pose(p);p.head.positi
  pose(P.mom);pose(P.photo);put(P.photo,9.2,-52.2,1.57);arm(P.photo,0,-.9);put(P.mom,12.1,-52.6,-1.57);arm(P.mom,1,-.9+.25*Math.sin(t*4));
  for(const k of['s1','s2','dona','girl','old','baby'])P[k].root.visible=false;
  // she: at the bar with her back to everybody, looking out to sea
- {const tu=ss(8.3,8.62,t),bk=ss(11.05,11.35,t),sip=ss(.1,.5,t%3)*(1-ss(1.1,1.5,t%3))*(t>4.5&&t<7?1:t<4.5?1:0);put(F,20.5,-49.85,PI+.95*tu*(1-bk));{const on=t>8.2&&t<11.25;jug.visible=!on;jug0.visible=on;F.arms[0].rotation.set(on?-.15:-1.28-.55*sip,0,on?-.1:.12)};F.arms[1].rotation.set(-1.15*(1-tu*(1-bk)),0,.07);F.head.rotation.set(-.04-.04*sip,.12*Math.sin(t*1.3)*(1-tu),0);
+ {const tu=ss(8.3,8.62,t),bk=ss(12.4,12.6,t),sip=ss(.1,.5,t%3)*(1-ss(1.1,1.5,t%3))*(t>4.5&&t<7?1:t<4.5?1:0);put(F,20.5,-49.85,PI+.95*tu*(1-bk));{const on=t>8.2&&t<12.5;jug.visible=!on;jug0.visible=on;F.arms[0].rotation.set(on?-.15:-1.28-.55*sip,0,on?-.1:.12)};F.arms[1].rotation.set(-1.15*(1-tu*(1-bk)),0,.07);F.head.rotation.set(-.04-.04*sip,.12*Math.sin(t*1.3)*(1-tu),0);
   if(t>6.2&&t<8.3)F.head.rotation.y=.45*ss(6.9,7.3,t); // she hears him
   if(tu>0&&bk<1){const a=ss(8.85,9.1,t)*(1-ss(10.0,10.2,t)),y=ss(10.15,10.35,t);F.arms[1].rotation.set(-1.9*a-.5*y,0,.25*a-.55*y);F.head.rotation.set(.10*ss(8.5,8.7,t)-.14*ss(8.75,9,t)+(fs===1?-.03:0),0,.12*a-.06*y)}
-  fe=fs?mo(fs):t>8.3?'flat':'smile';F.setFace({eye:t>8.3&&t<11.3?(t>8.75?'angry':'open'):'open',mouth:fe})}
+  fe=fs?mo(fs):t>8.3?'flat':'smile';F.setFace({eye:t>8.3&&t<12.5?(t>8.75?'angry':'open'):'open',mouth:fe})}
  if(t<2.3){const d=1.5*t,x=AX-1.5*2.3-.4+d;step(H,x,-45.3,PI/2,d,.3);step(N,x+.1,-43.2,PI/2,d,1.7);const l=ss(1.26,1.5,t);laugh(N,t,l,.22);N.head.rotation.y+=.55*ss(.1,.35,t);N.arms[1].rotation.x=lerp(N.arms[1].rotation.x,-1.35+.12*Math.sin(t*14),ss(.3,.5,t)*(1-l));N.arms[1].rotation.z=lerp(N.arms[1].rotation.z,.1,1-l);
   H.head.rotation.set(.06,-.15-.45*ss(.7,1.0,t),.06*Math.sin(t*9)*(1-l));H.b.rotation.z+=.02*Math.sin(t*22)*l;ne=ns?mo(ns):'smile';he=t<1.4?'x':'smile';if(t>1.32)ne='smile'}
  else if(t<4.5){const a=ss(2.3,2.6,t),pt=ss(2.5,2.78,t),c=ss(3.75,3.9,t)*(1-ss(4.35,4.5,t));put(H,13.95,-43.7,lerp(1.1,.2,a));put(N,11.8,-44.9,lerp(1.4,.55,a));
@@ -63,23 +64,26 @@ function act(t){world(W0+t%S5*.9);for(const p of[H,N,F,T]){pose(p);p.head.positi
   laugh(N,t,.7*(1-ss(2.35,2.7,t)),.2);N.head.rotation.y=.45+.5*ss(2.8,3.05,t)*(1-ss(3.6,3.8,t));ne=t<2.75?'smile':'x'}
  else if(t<S5){const d=1.75*Math.max(0,t-5.0),fx=ss(4.5,4.68,t)*(1-ss(4.95,5.12,t));put(H,11.7,-45.0,2.25);H.arms[0].rotation.set(-1.15,0,.62);H.arms[1].rotation.set(-1.05,0,-.62);H.head.rotation.set(-.05,0,.08+.03*Math.sin(t*3));he='smile';
   const st=ss(5.0,5.2,t);step(N,13.9+d*.69,-44.1-d*.72,2.37,d,0,st);N.b.rotation.z+=.05*Math.sin(d*3.4)*st;N.arms[1].rotation.x=lerp(N.arms[1].rotation.x,-2.45,fx);N.arms[1].rotation.z=lerp(.07,-.2,fx);N.head.rotation.set(-.08,0,0);ne=ns?mo(ns):'smile'}
- else if(t<11.25){ // at the bar: he leans on it, chin up; then he freezes
+ else if(t<12.5){ // at the bar: he leans on it, chin up; then he freezes
   const fr=ss(10.55,10.7,t),sl=ss(10.75,10.95,t);put(N,18.15,-49.45,PI/2+.38*ss(8.3,8.4,t));const tk=t<8.3?1:0,br=Math.sin(t*5)*tk;N.arms[1].rotation.set(0,0,1.05);N.b.rotation.z=.07;N.head.rotation.set(-.09*(1-fr)+.02*br*(ns?1:0),.0,.10*(1-fr)*Math.sin(t*2.4)*tk);N.legs[0].rotation.x=.22;
   const a=ss(6.1,6.3,t),b=ss(6.8,7.0,t)*(1-ss(7.5,7.65,t)),c=ss(7.62,7.8,t)*(1-ss(8.25,8.45,t));N.arms[0].rotation.set(-2.5*a*(1-ss(6.42,6.6,t))-1.35*b+(-1.05)*c,0,-.07+.1*a+.55*c-.1*b*Math.sin(t*9));
   N.shades.position.y-=.11*sl;N.shades.position.z+=.02*sl;neye=t>10.72?'wide':'blink';ne=ns?mo(ns):t>10.55?'o':t>8.9?'x':'smile';
   put(H,19.45,-44.0,3.1);const l=ss(10.5,10.75,t);H.arms[0].rotation.set(-1.15*(1-l),0,lerp(.62,-.07,l));H.arms[1].rotation.set(-1.05*(1-l),0,lerp(-.62,.07,l));laugh(H,t,l,.5);he='smile'}
- else{const d=1.75*(t-11.25),f=ss(11.25,11.5,t);step(N,16.5-.62*d,-46.4+.785*d,-.66,d,0,.8);N.head.rotation.set(.30-.22*ss(11.95,12.2,t),.16*Math.sin(t*5.5)*ss(11.95,12.1,t),0);N.tor.rotation.x=.10;N.arms[0].rotation.x*=.5;N.arms[1].rotation.x*=.5;N.shades.position.y-=.0;ne=ns?mo(ns):'sad';
+ else{const d=1.75*(t-12.5),f=ss(12.5,11.5,t);step(N,16.5-.62*d,-46.4+.785*d,-.66,d,0,.8);N.head.rotation.set(.30-.22*ss(11.95,12.2,t),.16*Math.sin(t*5.5)*ss(11.95,12.1,t),0);N.tor.rotation.x=.10;N.arms[0].rotation.x*=.5;N.arms[1].rotation.x*=.5;N.shades.position.y-=.0;ne=ns?mo(ns):'sad';
   put(H,13.3,-47.5,.65);laugh(H,t,1,.42);H.legs[0].rotation.x=-.12;H.arms[1].rotation.set(-1.35+.1*Math.sin(t*18),0,.05);he=Math.sin(t*16)>0?'smile':'o'}
  H.setFace({eye:'blink',mouth:he});N.setFace({eye:neye,mouth:ne})}
 const sun=b=>{MIDL.forEach(q=>q.visible=false);key.target.position.set(18,0,-46);key.position.set(b?-2:-8,b?-0+44:46,b?-72:-6);key.target.updateMatrixWorld()};
-function shot(t){act(t);{const q=t>=4.5&&t<S5||t>=8.35&&t<11.25;bushes[3].visible=bushes[4].visible=q;bar.roof.visible=bar.sg.visible=bar.shelf.visible=!q;bar.posts.forEach(p=>p.visible=!q);T.root.visible=!q}
+function shot(t){act(t);{const q=t>=4.5&&t<S5||t>=8.35&&t<12.5;bushes[3].visible=bushes[4].visible=q;bar.roof.visible=bar.sg.visible=bar.shelf.visible=!q;bar.posts.forEach(p=>p.visible=!q);T.root.visible=!q}
  if(t<2.3){sun(0);key.position.set(44,46,-14);const x=AX-1.5*2.3-.4+1.5*t;view([x+8.0,lerp(1.1,1.4,t/2.3),-39.0],[x+.05,1.85,-44.3],46)}
  else if(t<4.5){sun(0);const u=(t-2.3)/2.2;view([8.5+.2*u,1.7,-34.4-.4*u],[14.0,1.9,-44.7],52)}
  else if(t<S5){sun(1);const u=(t-4.5)/1.5;view([23.4-.2*u,2.7,-54.3],[17.95,1.95,-47.3],59,.5,0)}
  else if(t<8.35){sun(0);const u=(t-6)/2.35;view([23.0-.4*u,1.55,-41.6-.3*u],[19.5,1.75,-49.6],51)}
- else if(t<11.25){sun(1);const u=ss(8.35,11.2,t);view([19.9-.5*u,2.75,-56.5+.3*u],[19.47,1.9,-49.2],62,.5,0)}
- else{sun(0);const u=(t-11.25)/1.75;view([11.3-.3*u,1.35,-35.8+.3*u],[15.1,1.85,-45.2],54)}}
+ else if(t<12.5){sun(1);const u=ss(8.35,11.4,t);const h=t-PUM,q=h>=0?.10*Math.exp(-h*8):0,z=h>=0?2.5*ease.out(clamp(h/.12)):0;view([19.9-.5*u+q*Math.sin(h*90),2.75+q*Math.cos(h*75),-56.5+.3*u],[19.47+q*Math.sin(h*90),1.9+q*Math.cos(h*75),-49.2],62-z,.5,0)}
+ else{sun(0);const u=(t-12.5)/1.75;view([11.3-.3*u,1.35,-35.8+.3*u],[15.1,1.85,-45.2],54)}}
 window.renderAt=t=>{shot(t);for(const[a,b,x]of WORDS)if(t>=a&&t<b){oq.material.map=capt(x);oq.material.needsUpdate=true;oq.scale.setScalar(.85+.15*ease.out(clamp((t-a)/.1)));oq.position.y=1-2*.80;rd.autoClear=false;rd.render(os,oc);rd.autoClear=true}};
+/* the last word: big when she says it, then over the whole width with the hit */
+const big=tex(2160,760,g=>{g.font='500px Cap';const z=500*1960/g.measureText('RINCÓN').width;g.font=z+'px Cap';g.textAlign='center';g.lineJoin='round';g.fillStyle=g.strokeStyle='#000';g.lineWidth=84;g.strokeText('RINCÓN',1080,606);g.lineWidth=62;g.strokeText('RINCÓN',1080,580);g.fillStyle='#e4ff1f';g.fillText('RINCÓN',1080,580)}),bq=new THREE.Mesh(new THREE.PlaneGeometry(2,2*760/1920),new THREE.MeshBasicMaterial({map:big,transparent:true,depthTest:false})),bs=new THREE.Scene(),fl=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({color:'#fff',transparent:true,depthTest:false}));bs.add(fl,bq);fl.renderOrder=0;bq.renderOrder=1;
+const plain=window.renderAt;window.renderAt=t=>{plain(t);if(t<10.5||t>12.5)return;const h=t-PUM,hit=h>=0;fl.visible=hit&&h<.12;fl.material.opacity=.75*(1-h/.12);const k=hit?1+.55*Math.exp(-h*22)-.04*Math.exp(-h*9):.56*(.8+.2*ease.out(clamp((t-10.5)/.1))),q=hit?.03*Math.exp(-h*9):0;bq.scale.setScalar(k);bq.position.set(q*Math.sin(h*95),1-2*(hit?.755:.79)+q*Math.cos(h*80),0);rd.autoClear=false;rd.render(bs,oc);rd.autoClear=true};
 /* looks at the place for checking */
 window.pic=i=>{act(1);sun(i===2);bushes[3].visible=bushes[4].visible=i===2;view(...[[[14,3,-33],[21,2,-51],50],[[30,3.2,-40],[21,2,-51],50],[[16,2.5,-60],[21,2,-50],60]][i],1.2,0)};
 window.ready=true;
