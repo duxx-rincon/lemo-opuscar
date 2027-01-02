@@ -63,7 +63,7 @@ function act(t){pose(N);pose(H);pose(G);pose(B);const w=W0+t;world(w);pose(H);po
  const n=t<4.32?'':t<4.86?'7':t<5.44?'78':'787',k=t>4.32&&t<4.5?'7':t>4.86&&t<5.04?'8':t>5.44&&t<5.62?'7':'';scr.material.map=t<3.3?idle:dial(n&&n.length===3?'787':n,k);scr.material.needsUpdate=true}
 // the characters are always nearest: they are drawn once more on top, so that far hairline things (parking lines, kerbs) cannot shine through them
 let L1=0;const top=()=>{if(!L1){L1=1;s.traverse(o=>{if(o.isLight)o.layers.enable(1)});[H.root,N.root,G.root,B.root,ph].forEach(g=>g.traverse(o=>o.layers.enable(1)))}const b=s.background;s.background=null;rd.shadowMap.autoUpdate=false;rd.autoClear=false;rd.clearDepth();cam.layers.set(1);rd.render(s,cam);cam.layers.set(0);rd.autoClear=true;rd.shadowMap.autoUpdate=true;s.background=b};
-export const view=(p,l,f,n=1.2)=>{cam.fov=f;cam.near=n;cam.far=900;cam.aspect=1080/1920;cam.position.set(...p);cam.lookAt(...l);cam.updateProjectionMatrix();rd.autoClear=true;rd.render(s,cam);top()};
+export const view=(p,l,f,n=1.2,over=1)=>{cam.fov=f;cam.near=n;cam.far=900;cam.aspect=1080/1920;cam.position.set(...p);cam.lookAt(...l);cam.updateProjectionMatrix();rd.autoClear=true;rd.render(s,cam);if(over)top()};
 const vc=new THREE.PerspectiveCamera(46,780/1620,1.2,900);
 export const front=()=>{key.position.set(-26,46,30);key.target.position.set(0,0,-10)};export const rear=()=>{MIDL.forEach(q=>q.visible=false);key.position.set(-20,44,-34);key.target.position.set(0,0,0)};
 export function shot(t){act(t);front();

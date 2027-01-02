@@ -162,5 +162,5 @@ window.renderAt=T=>{const t=tl(T);world(t);
  for(const[a,b,x]of WORDS)if(t>=a&&t<b){oq.material.map=capt(x);oq.material.needsUpdate=true;const k=clamp((t-a)/.1);oq.scale.setScalar(.85+.15*ease.out(k));oq.position.y=1-2*.80;rd.autoClear=false;rd.render(os,oc);rd.autoClear=true}};
 /* close looks for checking: the groups one by one */
 window.pic=i=>{const t=[.3,.55,.75,.95,1.1,1.22,1.34,1.6][i];world(t);key.position.set(-20,44,-34);key.target.position.set(0,0,12);const L=[[-5.6,3.2,6.4],[-2.9,1.3,13],46];view(...L)};
-export {P,H,N,key,view,capt,os,oq,oc,folk,sunhat,long,full,bx,cy,ball,grp,walk,put,arm,car,dog,m,mm,visor,fanny};
+export {P,H,N,key,view,capt,os,oq,oc,folk,sunhat,long,full,bx,cy,ball,grp,walk,put,arm,car,dog,m,mm,visor,fanny,bushes,sit,line};
 window.ready=!window.__more;

@@ -8,7 +8,7 @@ const rd=window.__rd,PI=Math.PI,W0=3.5,HX=-.92,NX=-2.95;
 export const TB=1.72,TC=2.75,END=3.9;
 /* the one far away */
 const F=folk({c:'#22b8b0',c2:'#fff3c4',d:'#168079',kind:'sun',hair:full,hc:'#b5482a',k:.95,face:{my:640}},'#ffc9ae','#ffffff','#ffcf3a',{sh:.3});long(F.head,'#b5482a');for(const u of[-1,1])bx(F.head,.2,.62,.13,'#b5482a',u*.37,-.1,.1,.05);
-{const q=grp(F.arms[1],.02,-.9,0);bx(q,.3,.5,.72,'#ff8fb8',.05,-.22,0,.07);bx(q,.32,.1,.74,'#fff3c4',.05,-.12,0,.03)}
+const bag=grp(F.arms[1],.02,-.9,0);{const q=bag;bx(q,.3,.5,.72,'#ff8fb8',.05,-.22,0,.07);bx(q,.32,.1,.74,'#fff3c4',.05,-.12,0,.03)}
 export const WORDS=[[.15,.55,'COÑO,'],[.55,1.0,'MANÍN...'],[1.1,1.62,'MÍRATE ESA'],[1.62,2.45,'GRINGUITA']];
 const SAY=[[.17,.5],[.57,.92],[1.12,1.55],[1.65,2.3]];
 const S0=[H,N].map(p=>p.shades.position.clone());
@@ -35,4 +35,5 @@ function shot(t){const z=act(t);
  else{rear();const u=ease.io(clamp((t-3.15)/.55)),a=lerp(-.62,.16,u),r=lerp(8.3,11.2,u),cx=lerp(-1.95,-.85,u);view([cx+Math.sin(a)*r,lerp(.95,1.7,u),-3-Math.cos(a)*r],[cx,lerp(1.85,1.7,u),-3],lerp(46,54,u))}}
 window.renderAt=t=>{shot(t);for(const[a,b,x]of WORDS)if(t>=a&&t<b){oq.material.map=capt(x);oq.material.needsUpdate=true;oq.scale.setScalar(.85+.15*ease.out(clamp((t-a)/.1)));oq.position.y=1-2*.80;rd.autoClear=false;rd.render(os,oc);rd.autoClear=true}};
 window.pic=i=>{act(2.2);F.root.visible=true;front();const p=F.root.position;view([p.x+[0,4,0][i],2,p.z+[5,0,-5][i]],[p.x,1.5,p.z],36)};
-window.ready=true;
+window.ready=!(window.__more>2);
+export {F,bag,S0};
