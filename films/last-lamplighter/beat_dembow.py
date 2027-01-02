@@ -19,7 +19,7 @@ def kick():u=one(.32);f=46+95*np.exp(-u*38);return np.sin(2*np.pi*np.cumsum(f)/S
 def snare(p=1.):u=one(.2);n=band(rs.randn(len(u)),1100,7000);n/=n.std()*3;return (.62*n*np.exp(-u*30)+.55*np.sin(2*np.pi*np.cumsum(185*p+120*np.exp(-u*60))/SR)*np.exp(-u*24))*np.minimum(1,u/.001)
 def hat():u=one(.06);n=band(rs.randn(len(u)),6000,12000);return n/n.std()/3*np.exp(-u*75)
 def shk():u=one(.10);n=band(rs.randn(len(u)),3800,9000);return n/n.std()/3*np.sin(np.pi*np.minimum(1,u/.1))**2
-def mk(dr,hi):
+def mk(dr,hi,pia):
     K=np.zeros(N);L=np.zeros(N);R=np.zeros(N);B=np.zeros(N);duck=np.ones(N)
     def put(x,at,g,p=0.):
         i=int(at*SR)
@@ -47,11 +47,11 @@ def mk(dr,hi):
             i=int((t0+q*s)*SR);u=one(d*s)
             if i>=N-50:continue
             x=np.sin(2*np.pi*f*u)+.42*np.sin(4*np.pi*f*u)+.16*np.sin(6*np.pi*f*u);x*=np.minimum(1,u/.006)*np.minimum(1,(d*s-u)/.03)*np.exp(-u*(1.2 if last else 2.2));x=x[:N-i];B[i:i+len(x)]+=x*.13
-    t=np.arange(N)/SR;x=M*.72*duck[:,None]+np.stack([L+B*duck,R+B*duck],1)
+    t=np.arange(N)/SR;x=M*pia*duck[:,None]+np.stack([L+B*duck,R+B*duck],1)
     x*=np.minimum(1,t/.02)[:,None]*np.clip((D-t)/1.6,0,1)[:,None]**1.3
     return np.tanh(x*1.1)/1.1,L
-for n,dr,hi in(('a-suave',.72,.8),('b-dembow',1.2,1.1)):
-    x,L=mk(dr,hi);f=f'out/pr/beat-{n}'
+for n,dr,hi,pia in(('c',1.2,1.1,.46),):   # a-suave was .72,.8,.72 and b-dembow 1.2,1.1,.72; c: the user asked for less piano
+    x,L=mk(dr,hi,pia);f=f'out/pr/beat-{n}'
     w=wave.open(f+'.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x/max(1,np.abs(x).max())*32000).astype('<i2').tobytes());w.close()
     sp.run(f'ffmpeg -nostdin -y -v error -i {f}.wav -af loudnorm=I=-20:TP=-3:LRA=9 -ar 48000 -b:a 192k {f}.mp3',shell=True,check=True)
     print(n,'melody',round(float(M.std()),3),'drums',round(float(L.std()),3),sp.run(f'ffmpeg -nostdin -i {f}.mp3 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | grep -E "I:|Peak:|Duration"',shell=True,capture_output=True,text=True).stdout.split('\n'))
